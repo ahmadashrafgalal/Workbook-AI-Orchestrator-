@@ -1,0 +1,25 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+.DS_Store
+.vscode/
+.idea/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+
+# Local pages that embed API keys
+*.local.html
+
+# Retrieval evaluation runner credentials (throwaway stack)
+eval/**/.eval-credentials.json
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Tutorial screenshot tooling (local credentials + raw captures)
+docs/tutorial/source/creds.json
+docs/tutorial/source/shots/

@@ -1,0 +1,11 @@
+# Store text files with LF so shell scripts and Docker builds work on Linux / WSL,
+# whatever OS the commit came from.
+* text=auto eol=lf
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary

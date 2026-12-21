@@ -1,0 +1,10 @@
+# Development overrides: expose the API directly so `npm run dev` in web/ can proxy to it,
+# and enable the interactive API docs at http://localhost:8000/api/docs
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+services:
+  api:
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ENVIRONMENT: development
+      LOG_JSON: "false"

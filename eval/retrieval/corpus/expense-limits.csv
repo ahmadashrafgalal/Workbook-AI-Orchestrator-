@@ -1,0 +1,16 @@
+category,category_ar,limit_egp,period,approver,policy_code
+Domestic hotel accommodation,إقامة فندقية داخلية,1200,per night,Direct Manager,EXP-01
+Domestic hotel accommodation (Manager grade and above),إقامة فندقية داخلية لدرجة مدير فأعلى,1800,per night,Department Director,EXP-02
+Business meals with clients,وجبات عمل مع العملاء,2500,per event,Department Director,EXP-03
+Team meals (internal),وجبات الفريق الداخلية,350,per person per event,Direct Manager,EXP-04
+Taxi and ride-hailing (Cairo),مواصلات وتاكسي داخل القاهرة,600,per month,Direct Manager,EXP-05
+Personal car mileage,بدل استخدام السيارة الخاصة,4.5,per km,Direct Manager,EXP-06
+Mobile phone and internet,الهاتف المحمول والإنترنت,450,per month,مدير الإدارة,EXP-07
+Remote work connectivity allowance,بدل اتصالات العمل عن بعد,350,per month,HR Manager,EXP-08
+Training courses and certifications,الدورات التدريبية والشهادات,15000,per year,Department Director,EXP-09
+Conference registration (international),رسوم المؤتمرات الدولية,40000,per event,Chief Executive Officer,EXP-10
+Office supplies (petty cash),أدوات مكتبية (عهدة نثرية),1000,per month,Office Manager,EXP-11
+Software subscriptions (individual),اشتراكات البرمجيات الفردية,3000,per year,IT Director,EXP-12
+Customer gifts,هدايا العملاء,500,per gift,إدارة الالتزام,EXP-13
+Fleet fuel (delivery vans),وقود سيارات التوزيع,9000,per vehicle per month,Fleet Operations Manager,EXP-14
+Emergency vehicle repair (on route),إصلاح طارئ للمركبات أثناء خط السير,7500,per incident,Fleet Operations Manager,EXP-15

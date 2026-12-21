@@ -1,0 +1,387 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Workbook design tokens
+   Neutral, low-chroma surfaces; brand blue (#0066FF) reserved for primary
+   actions, focus and selection. Borders carry structure instead of shadows.
+--------------------------------------------------------------------------- */
+:root {
+  --wb-bg: #f7f7f8;
+  --wb-surface: #ffffff;
+  --wb-surface-2: #f4f4f5;
+  --wb-surface-3: #ebebed;
+  --wb-line: #e8e8eb;
+  --wb-line-strong: #d6d6db;
+  --wb-fg: #0c0c10;
+  --wb-fg-2: #3c3c44;
+  --wb-muted: #6e6e78;
+  --wb-subtle: #a0a0aa;
+  --wb-accent-soft: rgb(0 102 255 / 0.08);
+  --wb-accent-fg: #0052cc;
+  --wb-ring: rgb(0 102 255 / 0.28);
+  --wb-shadow: 0 1px 0 rgb(12 12 16 / 0.03);
+  --wb-shadow-lg: 0 0 0 1px rgb(12 12 16 / 0.06), 0 12px 32px -8px rgb(12 12 16 / 0.16),
+    0 4px 8px -4px rgb(12 12 16 / 0.06);
+  --wb-code-bg: #0e0e12;
+}
+
+.dark {
+  --wb-bg: #0a0a0c;
+  --wb-surface: #111114;
+  --wb-surface-2: #19191d;
+  --wb-surface-3: #222227;
+  --wb-line: #232328;
+  --wb-line-strong: #33333a;
+  --wb-fg: #f2f2f4;
+  --wb-fg-2: #cfcfd5;
+  --wb-muted: #9a9aa5;
+  --wb-subtle: #6b6b76;
+  --wb-accent-soft: rgb(56 132 255 / 0.14);
+  --wb-accent-fg: #79aeff;
+  --wb-ring: rgb(56 132 255 / 0.4);
+  --wb-shadow: 0 1px 0 rgb(0 0 0 / 0.2);
+  --wb-shadow-lg: 0 0 0 1px rgb(255 255 255 / 0.06), 0 16px 40px -12px rgb(0 0 0 / 0.7);
+  --wb-code-bg: #0b0b0e;
+}
+
+@theme inline {
+  --color-bg: var(--wb-bg);
+  --color-surface: var(--wb-surface);
+  --color-surface-2: var(--wb-surface-2);
+  --color-surface-3: var(--wb-surface-3);
+  --color-line: var(--wb-line);
+  --color-line-strong: var(--wb-line-strong);
+  --color-fg: var(--wb-fg);
+  --color-fg-2: var(--wb-fg-2);
+  --color-muted: var(--wb-muted);
+  --color-subtle: var(--wb-subtle);
+  --color-accent-soft: var(--wb-accent-soft);
+  --color-accent-fg: var(--wb-accent-fg);
+  --shadow-card: var(--wb-shadow);
+  --shadow-pop: var(--wb-shadow-lg);
+}
+
+@theme {
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #d9e8ff;
+  --color-brand-200: #b3d1ff;
+  --color-brand-300: #80b3ff;
+  --color-brand-400: #3d8bff;
+  --color-brand-500: #0066ff;
+  --color-brand-600: #0057db;
+  --color-brand-700: #0047b3;
+  --color-brand-800: #063985;
+  --color-brand-900: #0a2246;
+  --color-cyan-brand: #22b8ff;
+  --color-navy: #0a2246;
+  --color-navy-deep: #1e3a8a;
+
+  --font-sans: 'Inter Variable', 'Inter', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --animate-fade-in: wb-fade-in 140ms ease-out;
+  --animate-pop-in: wb-pop-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: wb-slide-up 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-blink: wb-blink 1s steps(2, start) infinite;
+  --animate-shimmer: wb-shimmer 1.4s ease-in-out infinite;
+
+  @keyframes wb-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes wb-pop-in {
+    from { opacity: 0; transform: translateY(4px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes wb-slide-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes wb-blink {
+    to { visibility: hidden; }
+  }
+  @keyframes wb-shimmer {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+  html[dir='rtl'] body {
+    font-family: var(--font-arabic);
+  }
+  body {
+    background: var(--wb-bg);
+    color: var(--wb-fg);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+  }
+  html[dir='rtl'] body {
+    letter-spacing: 0;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.018em;
+  }
+  html[dir='rtl'] :is(h1, h2, h3) {
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: rgb(0 102 255 / 0.18);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--wb-line-strong) transparent;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    opacity: 0.5;
+  }
+  :focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Keyboard hint, e.g. <kbd class="wb-kbd">⌘K</kbd> */
+  .wb-kbd {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    min-width: 18px;
+    justify-content: center;
+    padding: 0 5px;
+    border-radius: 5px;
+    border: 1px solid var(--wb-line);
+    background: var(--wb-surface);
+    color: var(--wb-muted);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    box-shadow: 0 1px 0 var(--wb-line);
+  }
+  /* Subtle dotted canvas used behind empty states and auth. */
+  .wb-dots {
+    background-image: radial-gradient(var(--wb-line-strong) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  /* Data table */
+  .wb-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13.5px;
+  }
+  .wb-table th {
+    height: 36px;
+    padding: 0 14px;
+    text-align: start;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--wb-muted);
+    border-bottom: 1px solid var(--wb-line);
+    white-space: nowrap;
+  }
+  .wb-table td {
+    height: 48px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--wb-line);
+    vertical-align: middle;
+  }
+  .wb-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .wb-table tbody tr {
+    transition: background-color 120ms;
+  }
+  .wb-table tbody tr:hover {
+    background: var(--wb-surface-2);
+  }
+}
+
+/* Brand mark accents (logo areas only). */
+.wb-gradient {
+  background-image: linear-gradient(135deg, #22b8ff 0%, #0066ff 60%);
+}
+.wb-gradient-text {
+  background-image: linear-gradient(135deg, #22b8ff 0%, #0066ff 60%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Range input styling (temperature slider). */
+.wb-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-brand-500) 0%,
+    var(--color-brand-500) var(--wb-fill, 0%),
+    var(--wb-surface-3) var(--wb-fill, 0%),
+    var(--wb-surface-3) 100%
+  );
+  outline: none;
+}
+html[dir='rtl'] .wb-range {
+  background: linear-gradient(
+    to left,
+    var(--color-brand-500) 0%,
+    var(--color-brand-500) var(--wb-fill, 0%),
+    var(--wb-surface-3) var(--wb-fill, 0%),
+    var(--wb-surface-3) 100%
+  );
+}
+.wb-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-brand-500);
+  box-shadow: 0 1px 3px rgb(10 34 70 / 0.25);
+  cursor: pointer;
+}
+.wb-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-brand-500);
+  cursor: pointer;
+}
+.wb-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--wb-ring);
+}
+
+/* ---------------------------------------------------------------------------
+   Markdown rendering for chat messages.
+--------------------------------------------------------------------------- */
+.wb-md {
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.wb-md > :first-child {
+  margin-top: 0;
+}
+.wb-md > :last-child {
+  margin-bottom: 0;
+}
+.wb-md p,
+.wb-md ul,
+.wb-md ol,
+.wb-md pre,
+.wb-md table,
+.wb-md blockquote {
+  margin: 0.6em 0;
+}
+.wb-md h1,
+.wb-md h2,
+.wb-md h3,
+.wb-md h4 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1em 0 0.4em;
+}
+.wb-md h1 { font-size: 1.3em; }
+.wb-md h2 { font-size: 1.18em; }
+.wb-md h3 { font-size: 1.06em; }
+.wb-md ul,
+.wb-md ol {
+  padding-inline-start: 1.4em;
+}
+.wb-md ul { list-style: disc; }
+.wb-md ol { list-style: decimal; }
+.wb-md li { margin: 0.2em 0; }
+.wb-md li > p { margin: 0.2em 0; }
+.wb-md a {
+  color: var(--color-brand-500);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dark .wb-md a {
+  color: #5aa2ff;
+}
+.wb-md strong { font-weight: 600; }
+.wb-md code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--wb-surface-2);
+  border: 1px solid var(--wb-line);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+.wb-md pre {
+  direction: ltr;
+  text-align: left;
+  background: var(--wb-code-bg);
+  color: #e4e4e7;
+  border: 1px solid var(--wb-line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 0.86em;
+  line-height: 1.55;
+}
+.wb-md pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.wb-md blockquote {
+  border-inline-start: 3px solid var(--wb-line-strong);
+  padding-inline-start: 0.9em;
+  color: var(--wb-muted);
+}
+.wb-md hr {
+  border: 0;
+  border-top: 1px solid var(--wb-line);
+  margin: 1em 0;
+}
+.wb-md table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.93em;
+}
+.wb-md th,
+.wb-md td {
+  border: 1px solid var(--wb-line);
+  padding: 6px 10px;
+  text-align: start;
+}
+.wb-md th {
+  background: var(--wb-surface-2);
+  font-weight: 600;
+}
+
+/* Code sample blocks on the API tab always read left-to-right. */
+.wb-code {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* User-entered labels keep their own reading direction (dir="auto") but stay
+   aligned with the surrounding UI, so an English name in the Arabic UI does
+   not jump to the left edge. Free-form content (chat, inputs) is untouched. */
+[dir='rtl'] :is(h1, h2, h3, p, span)[dir='auto'] {
+  text-align: right;
+}
+[dir='ltr'] :is(h1, h2, h3, p, span)[dir='auto'] {
+  text-align: left;
+}

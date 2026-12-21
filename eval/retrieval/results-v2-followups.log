@@ -1,0 +1,49 @@
+reusing eval-v2: 7 docs
+searching 5 questions…
+  q056  follow_up          rank=1 71628ms
+  q057  follow_up          rank=1 101016ms
+  q058  follow_up          rank=1 69103ms
+  q059  follow_up          rank=2 117609ms
+  q060  follow_up          rank=1 100615ms
+{
+  "n_answerable": 5,
+  "n_unanswerable": 0,
+  "hit@1": 0.8,
+  "hit@3": 1.0,
+  "hit@5": 1.0,
+  "hit@10": 1.0,
+  "mrr@10": 0.9,
+  "multi_hop_all@5": null,
+  "unanswerable_rejected": null,
+  "latency_p50_ms": 100615,
+  "latency_p95_ms": 101016,
+  "avg_context_chars@5": 2236
+}
+{
+  "n_answerable": 5,
+  "n_unanswerable": 0,
+  "hit@1": 0.8,
+  "hit@3": 1.0,
+  "hit@5": 1.0,
+  "hit@10": 1.0,
+  "mrr@10": 0.9,
+  "multi_hop_all@5": null,
+  "unanswerable_rejected": null,
+  "latency_p50_ms": 100615,
+  "latency_p95_ms": 101016,
+  "avg_context_chars@5": 2236
+}
+{
+  "n_answerable": 5,
+  "n_unanswerable": 0,
+  "hit@1": 0.8,
+  "hit@3": 1.0,
+  "hit@5": 1.0,
+  "hit@10": 1.0,
+  "mrr@10": 0.9,
+  "multi_hop_all@5": null,
+  "unanswerable_rejected": null,
+  "latency_p50_ms": 100615,
+  "latency_p95_ms": 101016,
+  "avg_context_chars@5": 2236
+}

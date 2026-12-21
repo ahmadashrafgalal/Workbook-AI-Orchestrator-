@@ -1,0 +1,57 @@
+reusing eval-v1-baseline: 7 docs
+searching 2 questions…
+  q031  json_rule_semantic rank=1 824ms
+  q032  json_rule_semantic rank=1 330ms
+{
+  "n_answerable": 2,
+  "n_unanswerable": 0,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "hit@5": 1.0,
+  "hit@10": 1.0,
+  "mrr@10": 1.0,
+  "multi_hop_all@5": null,
+  "unanswerable_rejected": null,
+  "latency_p50_ms": 824,
+  "latency_p95_ms": 330,
+  "avg_context_chars@5": 4556
+}
+asking the agent…
+  q031  correct=False 134.9s
+  q032  correct=False 103.3s
+{
+  "n_answerable": 2,
+  "n_unanswerable": 0,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "hit@5": 1.0,
+  "hit@10": 1.0,
+  "mrr@10": 1.0,
+  "multi_hop_all@5": null,
+  "unanswerable_rejected": null,
+  "latency_p50_ms": 824,
+  "latency_p95_ms": 330,
+  "avg_context_chars@5": 4556,
+  "n_answered": 2,
+  "answer_accuracy": 0.0,
+  "unanswerable_declined": null,
+  "answer_seconds_p50": 134.9
+}
+{
+  "n_answerable": 2,
+  "n_unanswerable": 0,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "hit@5": 1.0,
+  "hit@10": 1.0,
+  "mrr@10": 1.0,
+  "multi_hop_all@5": null,
+  "unanswerable_rejected": null,
+  "latency_p50_ms": 824,
+  "latency_p95_ms": 330,
+  "avg_context_chars@5": 4556,
+  "n_answered": 2,
+  "answer_accuracy": 0.0,
+  "unanswerable_declined": null,
+  "answer_seconds_p50": 134.9
+}

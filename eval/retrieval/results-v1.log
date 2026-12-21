@@ -1,0 +1,151 @@
+reusing eval-v1-baseline: 7 docs
+searching 70 questions…
+  q001  fact_ar            rank=4 9485ms
+  q002  fact_ar            rank=1 1668ms
+  q003  fact_ar            rank=3 1861ms
+  q004  fact_ar            rank=1 3236ms
+  q005  fact_ar            rank=1 3899ms
+  q006  fact_en            rank=3 3593ms
+  q007  fact_en            rank=1 4718ms
+  q008  fact_en            rank=1 7990ms
+  q009  fact_en            rank=1 2008ms
+  q010  fact_en            rank=1 1111ms
+  q011  dialect_eg         rank=2 3687ms
+  q012  dialect_eg         rank=None 2652ms
+  q013  dialect_eg         rank=1 2106ms
+  q014  dialect_eg         rank=2 403ms
+  q015  dialect_eg         rank=1 562ms
+  q016  cross_lingual      rank=1 888ms
+  q017  cross_lingual      rank=3 848ms
+  q018  cross_lingual      rank=1 1316ms
+  q019  cross_lingual      rank=2 1661ms
+  q020  cross_lingual      rank=1 1339ms
+  q021  code_lookup        rank=1 1348ms
+  q022  code_lookup        rank=None 2446ms
+  q023  code_lookup        rank=1 1266ms
+  q024  code_lookup        rank=2 1320ms
+  q025  code_lookup        rank=1 466ms
+  q026  article_lookup     rank=None 392ms
+  q027  article_lookup     rank=1 633ms
+  q028  article_lookup     rank=6 604ms
+  q029  article_lookup     rank=None 1718ms
+  q030  article_lookup     rank=None 1110ms
+  q031  json_rule_semantic rank=1 1154ms
+  q032  json_rule_semantic rank=1 638ms
+  q033  json_rule_semantic rank=1 640ms
+  q034  json_rule_semantic rank=2 446ms
+  q035  json_rule_semantic rank=1 578ms
+  q036  penalty_ladder     rank=1 413ms
+  q037  penalty_ladder     rank=1 578ms
+  q038  penalty_ladder     rank=1 721ms
+  q039  penalty_ladder     rank=2 756ms
+  q040  penalty_ladder     rank=1 811ms
+  q041  distractor         rank=1 5406ms
+  q042  distractor         rank=None 1484ms
+  q043  distractor         rank=1 1319ms
+  q044  distractor         rank=1 1652ms
+  q045  distractor         rank=4 1262ms
+  q046  multi_hop          rank=1 2247ms
+  q047  multi_hop          rank=1 1671ms
+  q048  multi_hop          rank=2 1125ms
+  q049  multi_hop          rank=1 1867ms
+  q050  multi_hop          rank=2 789ms
+  q051  table_csv          rank=1 377ms
+  q052  table_csv          rank=1 320ms
+  q053  table_csv          rank=2 318ms
+  q054  table_csv          rank=2 630ms
+  q055  table_csv          rank=2 759ms
+  q056  follow_up          rank=None 310ms
+  q057  follow_up          rank=6 190ms
+  q058  follow_up          rank=None 289ms
+  q059  follow_up          rank=None 297ms
+  q060  follow_up          rank=1 272ms
+  q061  repealed_amended   rank=3 532ms
+  q062  repealed_amended   rank=3 590ms
+  q063  repealed_amended   rank=3 661ms
+  q064  repealed_amended   rank=None 379ms
+  q065  repealed_amended   rank=1 532ms
+  q066  unanswerable       rank=returned 280ms
+  q067  unanswerable       rank=returned 371ms
+  q068  unanswerable       rank=returned 403ms
+  q069  unanswerable       rank=returned 292ms
+  q070  unanswerable       rank=returned 305ms
+{
+  "n_answerable": 65,
+  "n_unanswerable": 5,
+  "hit@1": 0.5231,
+  "hit@3": 0.7846,
+  "hit@5": 0.8154,
+  "hit@10": 0.8462,
+  "mrr@10": 0.6513,
+  "multi_hop_all@5": 1.0,
+  "unanswerable_rejected": 0.0,
+  "latency_p50_ms": 811,
+  "latency_p95_ms": 3899,
+  "avg_context_chars@5": 4394
+}
+asking the agent…
+  q001  correct=True 8.3s
+  q002  correct=True 3.8s
+  q006  correct=True 94.7s
+  q007  correct=True 102.3s
+  q011  correct=False 196.6s
+  q012  correct=False 124.1s
+  q016  correct=True 153.9s
+  q017  correct=False 233.3s
+  q021  correct=True 191.5s
+  q022  correct=False 122.5s
+  q026  correct=False 95.9s
+  q027  correct=True 132.0s
+  q031  correct=False 389.7s
+  q032  correct=False 0.0s
+  q036  correct=False 189.4s
+  q037  correct=False 110.2s
+  q041  correct=True 119.7s
+  q042  correct=False 120.7s
+  q046  correct=False 76.9s
+  q047  correct=False 136.2s
+  q051  correct=True 98.5s
+  q052  correct=True 67.8s
+  q056  correct=False 110.5s
+  q057  correct=False 70.0s
+  q061  correct=False 114.3s
+  q062  correct=False 103.9s
+  q066  correct=False 76.3s
+  q067  correct=False 77.9s
+{
+  "n_answerable": 65,
+  "n_unanswerable": 5,
+  "hit@1": 0.5231,
+  "hit@3": 0.7846,
+  "hit@5": 0.8154,
+  "hit@10": 0.8462,
+  "mrr@10": 0.6513,
+  "multi_hop_all@5": 1.0,
+  "unanswerable_rejected": 0.0,
+  "latency_p50_ms": 811,
+  "latency_p95_ms": 3899,
+  "avg_context_chars@5": 4394,
+  "n_answered": 28,
+  "answer_accuracy": 0.3846,
+  "unanswerable_declined": 0.0,
+  "answer_seconds_p50": 110.5
+}
+{
+  "n_answerable": 65,
+  "n_unanswerable": 5,
+  "hit@1": 0.5231,
+  "hit@3": 0.7846,
+  "hit@5": 0.8154,
+  "hit@10": 0.8462,
+  "mrr@10": 0.6513,
+  "multi_hop_all@5": 1.0,
+  "unanswerable_rejected": 0.0,
+  "latency_p50_ms": 811,
+  "latency_p95_ms": 3899,
+  "avg_context_chars@5": 4394,
+  "n_answered": 28,
+  "answer_accuracy": 0.3846,
+  "unanswerable_declined": 0.0,
+  "answer_seconds_p50": 110.5
+}

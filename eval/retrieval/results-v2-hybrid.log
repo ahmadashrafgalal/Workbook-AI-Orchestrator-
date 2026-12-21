@@ -1,0 +1,114 @@
+indexed 7 docs in 654.0s, failed=[]
+searching 70 questions…
+  q001  fact_ar            rank=1 3393ms
+  q002  fact_ar            rank=1 2315ms
+  q003  fact_ar            rank=1 816ms
+  q004  fact_ar            rank=1 914ms
+  q005  fact_ar            rank=1 985ms
+  q006  fact_en            rank=1 1173ms
+  q007  fact_en            rank=1 1186ms
+  q008  fact_en            rank=None 844ms
+  q009  fact_en            rank=3 1410ms
+  q010  fact_en            rank=1 857ms
+  q011  dialect_eg         rank=3 859ms
+  q012  dialect_eg         rank=3 1097ms
+  q013  dialect_eg         rank=1 945ms
+  q014  dialect_eg         rank=1 613ms
+  q015  dialect_eg         rank=2 995ms
+  q016  cross_lingual      rank=2 749ms
+  q017  cross_lingual      rank=6 2199ms
+  q018  cross_lingual      rank=None 1384ms
+  q019  cross_lingual      rank=None 2047ms
+  q020  cross_lingual      rank=3 996ms
+  q021  code_lookup        rank=1 1092ms
+  q022  code_lookup        rank=1 924ms
+  q023  code_lookup        rank=2 1036ms
+  q024  code_lookup        rank=1 2755ms
+  q025  code_lookup        rank=1 1122ms
+  q026  article_lookup     rank=1 1575ms
+  q027  article_lookup     rank=1 1874ms
+  q028  article_lookup     rank=1 2376ms
+  q029  article_lookup     rank=1 1193ms
+  q030  article_lookup     rank=1 1389ms
+  q031  json_rule_semantic rank=1 1257ms
+  q032  json_rule_semantic rank=1 1403ms
+  q033  json_rule_semantic rank=1 1030ms
+  q034  json_rule_semantic rank=7 790ms
+  q035  json_rule_semantic rank=1 1075ms
+  q036  penalty_ladder     rank=1 1258ms
+  q037  penalty_ladder     rank=1 1120ms
+  q038  penalty_ladder     rank=1 2049ms
+  q039  penalty_ladder     rank=1 2031ms
+  q040  penalty_ladder     rank=None 2195ms
+  q041  distractor         rank=1 1503ms
+  q042  distractor         rank=9 1427ms
+  q043  distractor         rank=1 1946ms
+  q044  distractor         rank=1 1789ms
+  q045  distractor         rank=5 1661ms
+  q046  multi_hop          rank=1 1752ms
+  q047  multi_hop          rank=1 2015ms
+  q048  multi_hop          rank=1 1291ms
+  q049  multi_hop          rank=1 3248ms
+  q050  multi_hop          rank=2 1744ms
+  q051  table_csv          rank=1 991ms
+  q052  table_csv          rank=1 890ms
+  q053  table_csv          rank=1 955ms
+  q054  table_csv          rank=1 943ms
+  q055  table_csv          rank=1 927ms
+  q056  follow_up          rank=None 784ms
+  q057  follow_up          rank=1 1486ms
+  q058  follow_up          rank=None 1657ms
+  q059  follow_up          rank=None 1959ms
+  q060  follow_up          rank=1 1346ms
+  q061  repealed_amended   rank=7 11745ms
+  q062  repealed_amended   rank=2 6840ms
+  q063  repealed_amended   rank=2 8723ms
+  q064  repealed_amended   rank=4 6639ms
+  q065  repealed_amended   rank=1 13762ms
+  q066  unanswerable       rank=returned 7100ms
+  q067  unanswerable       rank=returned 8411ms
+  q068  unanswerable       rank=returned 3651ms
+  q069  unanswerable       rank=returned 1436ms
+  q070  unanswerable       rank=returned 1799ms
+{
+  "n_answerable": 65,
+  "n_unanswerable": 5,
+  "hit@1": 0.6462,
+  "hit@3": 0.8,
+  "hit@5": 0.8308,
+  "hit@10": 0.8923,
+  "mrr@10": 0.7284,
+  "multi_hop_all@5": 0.6,
+  "unanswerable_rejected": 0.0,
+  "latency_p50_ms": 1403,
+  "latency_p95_ms": 7100,
+  "avg_context_chars@5": 2513
+}
+{
+  "n_answerable": 65,
+  "n_unanswerable": 5,
+  "hit@1": 0.6462,
+  "hit@3": 0.8,
+  "hit@5": 0.8308,
+  "hit@10": 0.8923,
+  "mrr@10": 0.7284,
+  "multi_hop_all@5": 0.6,
+  "unanswerable_rejected": 0.0,
+  "latency_p50_ms": 1403,
+  "latency_p95_ms": 7100,
+  "avg_context_chars@5": 2513
+}
+{
+  "n_answerable": 65,
+  "n_unanswerable": 5,
+  "hit@1": 0.6462,
+  "hit@3": 0.8,
+  "hit@5": 0.8308,
+  "hit@10": 0.8923,
+  "mrr@10": 0.7284,
+  "multi_hop_all@5": 0.6,
+  "unanswerable_rejected": 0.0,
+  "latency_p50_ms": 1403,
+  "latency_p95_ms": 7100,
+  "avg_context_chars@5": 2513
+}

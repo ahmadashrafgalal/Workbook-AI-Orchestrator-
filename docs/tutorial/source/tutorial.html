@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Workbook AI Platform — دليل الاستخدام الكامل</title>
+<style>
+@font-face { font-family: 'Plex Arabic'; src: url('assets/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Plex Arabic'; src: url('assets/ibm-plex-sans-arabic-arabic-600-normal.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Plex Arabic'; src: url('assets/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Inter'; src: url('assets/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'JB Mono'; src: url('assets/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; }
+
+@page {
+  size: A4;
+  margin: 17mm 16mm 18mm 16mm;
+  @bottom-center { content: counter(page); font-family: 'Inter'; font-size: 8.5pt; color: #8a8a93; }
+  @top-left { content: "Workbook AI Platform"; font-family: 'Inter'; font-size: 8pt; color: #a1a1aa; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } @top-left { content: none; } }
+
+:root { --fg: #0c0c10; --fg2: #3f3f46; --muted: #6b6b76; --line: #e6e6ea; --soft: #f6f6f8; --accent: #0066ff; --accentsoft: #eef4ff; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Inter', 'Plex Arabic', sans-serif; font-size: 10.4pt; line-height: 1.7; color: var(--fg); margin: 0; }
+:lang(ar), body { font-family: 'Plex Arabic', 'Inter', sans-serif; }
+
+/* cover */
+.cover { page: cover; height: 297mm; padding: 34mm 24mm 22mm; display: flex; flex-direction: column; background: #fafafb; position: relative; overflow: hidden; }
+.cover::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#d9d9de 1px, transparent 1px); background-size: 14px 14px; opacity: .55; -webkit-mask-image: linear-gradient(to bottom, black, transparent 70%); }
+.cover > * { position: relative; }
+.cover img.logo { width: 62mm; align-self: flex-start; }
+.cover .kicker { margin-top: 30mm; font-size: 11pt; color: var(--accent); font-weight: 600; }
+.cover h1 { font-size: 30pt; line-height: 1.35; margin: 4mm 0 5mm; font-weight: 700; letter-spacing: -0.2px; }
+.cover p.lead { font-size: 12.5pt; color: var(--fg2); max-width: 140mm; margin: 0; }
+.cover .shot { margin-top: 14mm; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(15,15,30,.14); width: 100%; }
+.cover .meta { margin-top: auto; display: flex; justify-content: space-between; color: var(--muted); font-size: 9.5pt; border-top: 1px solid var(--line); padding-top: 5mm; }
+
+/* headings */
+h2 { break-before: page; font-size: 19pt; margin: 0 0 2mm; font-weight: 700; display: flex; align-items: baseline; gap: 3mm; }
+h2 .num { font-family: 'Inter'; color: var(--accent); font-size: 13pt; font-weight: 600; }
+h2 + .sub { color: var(--muted); margin: 0 0 6mm; font-size: 10.8pt; padding-bottom: 4mm; border-bottom: 1px solid var(--line); }
+h2.cont { break-before: auto; margin-top: 12mm; padding-top: 8mm; border-top: 2px solid var(--fg); }
+h3 { font-size: 13pt; margin: 7mm 0 2mm; font-weight: 700; break-after: avoid; }
+h4 { font-size: 11pt; margin: 4mm 0 1mm; font-weight: 600; break-after: avoid; }
+p { margin: 0 0 3mm; }
+
+/* inline */
+.ui { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; font-size: .86em; line-height: 1.5; padding: 0 1.6mm; border: 1px solid #dcdce2; border-bottom-width: 1.5px; border-radius: 4px; background: #fff; color: #18181b; font-weight: 500; white-space: nowrap; }
+.en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; }
+code, .code { font-family: 'JB Mono', monospace; font-size: .86em; direction: ltr; unicode-bidi: isolate; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 1.2mm; }
+kbd { font-family: 'Inter'; font-size: .82em; border: 1px solid #d4d4d8; border-bottom-width: 2px; border-radius: 4px; padding: 0 1.4mm; background: #fff; direction: ltr; unicode-bidi: isolate; }
+
+/* steps */
+ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 2mm 0 4mm; }
+ol.steps > li { counter-increment: s; position: relative; padding-inline-start: 9mm; margin-bottom: 2.4mm; }
+ol.steps > li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: .9mm; width: 5.6mm; height: 5.6mm; border-radius: 50%; background: var(--fg); color: #fff; font-family: 'Inter'; font-size: 8pt; font-weight: 600; display: flex; align-items: center; justify-content: center; line-height: 1; }
+ul { margin: 1mm 0 3mm; padding-inline-start: 6mm; }
+ul li { margin-bottom: 1.2mm; }
+ul li::marker { color: #a1a1aa; }
+
+/* figures */
+figure { margin: 3mm 0 6mm; break-inside: avoid; }
+figure img { display: block; max-width: 100%; max-height: 108mm; width: auto; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+figure.narrow img { max-width: 66%; max-height: 92mm; }
+figure.half img { max-width: 50%; }
+figure.mini img { max-width: 34%; max-height: 70mm; }
+.pair figure img { max-height: 74mm; }
+figcaption { font-size: 9pt; color: var(--muted); margin-top: 2mm; text-align: center; }
+figcaption b { color: var(--fg2); font-weight: 600; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; break-inside: avoid; }
+.pair figure { margin: 3mm 0 5mm; }
+
+/* callouts */
+.box { border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); background: var(--accentsoft); border-radius: 6px; padding: 3mm 4mm; margin: 3mm 0 5mm; break-inside: avoid; font-size: 10pt; }
+.box.tip { border-inline-start-color: #16a34a; background: #f0fbf4; }
+.box.warn { border-inline-start-color: #d97706; background: #fff8eb; }
+.box b.t { display: block; margin-bottom: .6mm; }
+.box p:last-child { margin: 0; }
+
+/* code */
+pre { direction: ltr; text-align: left; font-family: 'JB Mono', monospace; font-size: 8.6pt; line-height: 1.6; background: #0e0e12; color: #e4e4e7; border-radius: 7px; padding: 3.5mm 4mm; margin: 2mm 0 5mm; white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+pre .c { color: #71717a; }
+pre .s { color: #a7f3d0; }
+pre .k { color: #93c5fd; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 9.6pt; break-inside: avoid; }
+th { text-align: start; font-weight: 600; color: var(--muted); font-size: 8.8pt; border-bottom: 1px solid var(--line); padding: 1.8mm 2mm; background: var(--soft); }
+td { border-bottom: 1px solid var(--line); padding: 1.8mm 2mm; vertical-align: top; }
+td .ui { white-space: normal; }
+
+/* toc */
+.toc { list-style: none; padding: 0; margin: 4mm 0 0; counter-reset: t; }
+.toc li { counter-increment: t; display: flex; gap: 4mm; padding: 2.6mm 0; border-bottom: 1px dashed var(--line); font-size: 11pt; }
+.toc li::before { content: counter(t, decimal-leading-zero); font-family: 'Inter'; color: var(--accent); font-weight: 600; width: 8mm; }
+.toc li span { color: var(--muted); font-size: 9.5pt; margin-inline-start: auto; }
+
+.flow { display: flex; gap: 2.5mm; margin: 4mm 0 6mm; break-inside: avoid; }
+.flow div { flex: 1; border: 1px solid var(--line); border-radius: 7px; padding: 3mm; background: #fff; font-size: 9.4pt; }
+.flow div b { display: block; font-size: 10.4pt; margin-bottom: 1mm; }
+.flow div i { font-style: normal; font-family: 'Inter'; color: var(--accent); font-weight: 600; font-size: 9pt; }
+.keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <img class="logo" src="assets/workbook-logo.png" alt="Workbook">
+  <div class="kicker">دليل الاستخدام الكامل</div>
+  <h1>ابنِ وكلاء ذكاء اصطناعي<br>يجاوبوا من مستندات شركتك</h1>
+  <p class="lead">شرح خطوة بخطوة لكل جزء في منصة Workbook AI: ربط الموديلات، ورفع المعرفة، وبناء الوكيل وتجربته، وإصدار مفاتيح الـ API، وإدارة المستخدمين والصلاحيات.</p>
+  <img class="shot" src="img/22-playground-sources.jpg" alt="">
+  <div class="meta"><span class="en">Workbook AI Platform</span><span>إصدار ديسمبر 2026</span></div>
+</section>
+
+<!-- ============ TOC ============ -->
+<h2 style="break-before: page">المحتويات</h2>
+<p class="sub">الدليل مرتب بنفس ترتيب الشغل الحقيقي: من أول تشغيل لحد ما تنادي الوكيل من تطبيقك.</p>
+<ol class="toc">
+  <li>نظرة عامة على المنصة والمفاهيم الأساسية <span>ابدأ هنا</span></li>
+  <li>تشغيل المنصة على السيرفر <span>للمسؤول التقني</span></li>
+  <li>أول تشغيل: إنشاء حساب المسؤول وتسجيل الدخول</li>
+  <li>التنقل في الواجهة والبحث السريع</li>
+  <li>الموديلات: ربط Ollama وOpenAI وGemini</li>
+  <li>قواعد المعرفة: رفع المستندات واختبار البحث</li>
+  <li>الوكلاء: إنشاء الوكيل وضبط إعداداته</li>
+  <li>الـ Playground: تجربة الوكيل ومصادر الإجابة</li>
+  <li>الـ API: مفاتيح الوصول وربط تطبيقاتك</li>
+  <li>لوحة النظرة العامة</li>
+  <li>المستخدمين والصلاحيات والإعدادات</li>
+  <li>سجل التدقيق (Audit log)</li>
+  <li>اللغة العربية والوضع الداكن</li>
+  <li>حل المشاكل الشائعة وأفضل الممارسات</li>
+</ol>
+
+<!-- ============ 1 ============ -->
+<h2><span class="num">01</span>نظرة عامة على المنصة</h2>
+<p class="sub">Workbook منصة داخلية تبني بيها "وكلاء" (Agents): مساعدين ذكيين بيجاوبوا على الأسئلة من مستندات شركتك وبيذكروا مصدر كل إجابة.</p>
+
+<h3>المنصة بتعمل إيه؟</h3>
+<ul>
+  <li><b>تربط أي موديل ذكاء اصطناعي:</b> موديلات محلية على سيرفراتك عن طريق Ollama (زي Qwen وLlama)، أو موديلات سحابية زي OpenAI وGoogle Gemini، أو أي سيرفر متوافق مع OpenAI.</li>
+  <li><b>تحوّل مستنداتك لمعرفة قابلة للبحث:</b> ترفع ملفات PDF وWord وMarkdown وCSV وغيرها، والمنصة بتقسمها وتفهرسها تلقائيًا.</li>
+  <li><b>تبني وكيل في دقايق:</b> تكتب له تعليمات، وتختار له موديل، وتربطه بقاعدة معرفة أو أكتر.</li>
+  <li><b>تنشر الوكيل لأي تطبيق:</b> كل وكيل له مفاتيح API وendpoint متوافق مع OpenAI، فأي كود شغال مع OpenAI يشتغل معاه بتغيير سطرين.</li>
+  <li><b>آمنة ومُراقبة:</b> صلاحيات حسب الدور، وسجل تدقيق لكل عملية، ومفاتيح مشفرة.</li>
+</ul>
+
+<h3>المفاهيم الأساسية</h3>
+<table>
+  <tr><th style="width:26%">المفهوم</th><th>معناه</th></tr>
+  <tr><td><b>Provider</b> (مزوّد)</td><td>مصدر الموديلات: سيرفر Ollama محلي، أو حساب OpenAI، أو Gemini، أو سيرفر متوافق مع OpenAI.</td></tr>
+  <tr><td><b>Chat model</b></td><td>الموديل اللي بيكتب الإجابات، مثلًا <span class="en">qwen2.5:1.5b</span> أو <span class="en">gpt-4o-mini</span>.</td></tr>
+  <tr><td><b>Embedding model</b></td><td>موديل بيحوّل النصوص لأرقام (vectors) عشان المنصة تلاقي الفقرات الأقرب للسؤال. لازم لأي قاعدة معرفة.</td></tr>
+  <tr><td><b>Knowledge base</b></td><td>مجموعة مستندات متقسمة لأجزاء صغيرة (chunks) ومفهرسة للبحث.</td></tr>
+  <tr><td><b>Agent</b> (وكيل)</td><td>مساعد ليه اسم وتعليمات وموديل وقواعد معرفة. هو اللي بيجاوب المستخدمين.</td></tr>
+  <tr><td><b>API key</b></td><td>مفتاح سري بيسمح لتطبيق خارجي يكلّم وكيل معيّن.</td></tr>
+</table>
+
+<h3>رحلة الشغل في 4 خطوات</h3>
+<div class="flow">
+  <div><i>1</i><b>أضف موديل</b>اربط مزوّد وسجّل موديل Chat وموديل Embedding.</div>
+  <div><i>2</i><b>ابنِ المعرفة</b>اعمل قاعدة معرفة وارفع مستنداتك.</div>
+  <div><i>3</i><b>اعمل وكيل</b>اكتب التعليمات واختار الموديل واربط المعرفة.</div>
+  <div><i>4</i><b>انشر بالـ API</b>اعمل مفتاح وكلّم الوكيل من أي تطبيق.</div>
+</div>
+<div class="box"><b class="t">إزاي الوكيل بيجاوب؟</b>
+<p>لما حد يسأل سؤال، المنصة بتدوّر في قواعد المعرفة المربوطة على أقرب الفقرات للسؤال، وتديها للموديل مع تعليمات الوكيل، والموديل يكتب الإجابة منها. الطريقة دي اسمها RAG، وبسببها الإجابة بتيجي مع مصادرها، فتقدر تتأكد منها.</p></div>
+
+<!-- ============ 2 ============ -->
+<h2 class="cont"><span class="num">02</span>تشغيل المنصة على السيرفر</h2>
+<p class="sub">الجزء ده للمسؤول التقني اللي هيثبّت المنصة. لو المنصة شغالة بالفعل عندك، انتقل للقسم 03.</p>
+
+<h3>المتطلبات</h3>
+<ul>
+  <li>سيرفر أو جهاز عليه Docker وDocker Compose.</li>
+  <li>للموديلات المحلية: يفضّل 16 جيجا رام على الأقل. الـ GPU بيسرّع الإجابات جدًا، لكنه مش شرط.</li>
+</ul>
+
+<h3>خطوات التشغيل</h3>
+<ol class="steps">
+  <li>انسخ ملف الإعدادات: <code>cp .env.example .env</code></li>
+  <li>املأ القيم السرية في <code>.env</code>، وهي <code>SECRET_KEY</code> و<code>ENCRYPTION_KEY</code> و<code>POSTGRES_PASSWORD</code> و<code>REDIS_PASSWORD</code>. ولّد كل قيمة بالأمر <code>openssl rand -hex 32</code>.</li>
+  <li>شغّل المنصة: <code>docker compose up -d --build</code></li>
+  <li>افتح المتصفح على <code>http://localhost:8080</code>، أو عنوان السيرفر. تقدر تغيّر البورت من <code>WEB_PORT</code> في ملف <code>.env</code>.</li>
+</ol>
+<pre><span class="c"># أول تشغيل</span>
+cp .env.example .env
+<span class="c"># املأ القيم السرية في .env ثم:</span>
+docker compose up -d --build
+docker compose ps        <span class="c"># كل الخدمات لازم تبقى healthy</span></pre>
+
+<h3>الخدمات اللي بتشتغل</h3>
+<table>
+  <tr><th style="width:22%">الخدمة</th><th>دورها</th></tr>
+  <tr><td><span class="en">web</span></td><td>واجهة المنصة، على البورت 8080.</td></tr>
+  <tr><td><span class="en">api</span></td><td>الباك إند وكل الـ endpoints.</td></tr>
+  <tr><td><span class="en">worker</span></td><td>بيعالج المستندات المرفوعة في الخلفية: استخراج النص والتقسيم والفهرسة.</td></tr>
+  <tr><td><span class="en">db</span> / <span class="en">redis</span></td><td>قاعدة البيانات (PostgreSQL مع pgvector) والتخزين المؤقت.</td></tr>
+  <tr><td><span class="en">ollama</span></td><td>سيرفر الموديلات المحلية. بيشتغل مع <code>COMPOSE_PROFILES=local-models</code>، وفي أول تشغيل بيحمّل موديل Chat وموديل Embedding تلقائيًا.</td></tr>
+</table>
+<div class="box warn"><b class="t">في بيئة الإنتاج</b>
+<p>شغّل المنصة ورا HTTPS (reverse proxy زي Nginx أو Traefik)، عشان كوكي الجلسة يتعلّم <span class="en">Secure</span>. ولو مش عايز موديلات محلية، شيل <code>COMPOSE_PROFILES=local-models</code> وخلّي <code>OLLAMA_BASE_URL=</code> فاضي، وبعدها أضف مزوّد سحابي من صفحة Models.</p></div>
+
+<!-- ============ 3 ============ -->
+<h2><span class="num">03</span>أول تشغيل وتسجيل الدخول</h2>
+<p class="sub">أول مرة تفتح فيها المنصة بتطلب منك تعمل حساب المسؤول (Admin). الشاشة دي بتظهر مرة واحدة بس.</p>
+
+<h3>إنشاء حساب المسؤول</h3>
+<ol class="steps">
+  <li>افتح عنوان المنصة، وهتظهر لك شاشة <span class="ui">Set up your workspace</span>.</li>
+  <li>اكتب اسمك في <span class="ui">Full name</span> وإيميلك في <span class="ui">Email</span>.</li>
+  <li>اختار كلمة سر في <span class="ui">Password</span> وأكّدها في <span class="ui">Confirm password</span>. لازم تكون 10 حروف على الأقل وفيها حروف مع أرقام أو رموز، وماينفعش تحتوي على اسم الإيميل.</li>
+  <li>اضغط <span class="ui">Create admin account</span>، وهتدخل على المنصة على طول.</li>
+</ol>
+<figure class="narrow"><img src="img/02-setup-filled-crop.jpg"><figcaption><b>شكل 3.1</b> شاشة إنشاء حساب المسؤول</figcaption></figure>
+
+<h3>تسجيل الدخول بعد كده</h3>
+<p>في المرات الجاية هتظهر لك شاشة <span class="ui">Sign in to Workbook</span>. اكتب الإيميل وكلمة السر واضغط <span class="ui">Sign in</span>. الجلسة بتفضل شغالة وبتتجدد تلقائيًا طول ما إنت بتستخدم المنصة.</p>
+<figure class="half"><img src="img/38-login-crop.jpg"><figcaption><b>شكل 3.2</b> شاشة تسجيل الدخول. ممكن تغيّر اللغة والثيم من الركن العلوي.</figcaption></figure>
+<div class="box tip"><b class="t">أمان الحسابات</b>
+<p>المحاولات الكتير الغلط بتتوقف مؤقتًا. ولو غيّرت كلمة السر، المنصة بتخرّجك من كل الأجهزة.</p></div>
+
+<!-- ============ 4 ============ -->
+<h2><span class="num">04</span>التنقل في الواجهة</h2>
+<p class="sub">الواجهة مقسومة لقائمة جانبية ثابتة ومساحة عمل. كل الصفحات ماشية على نفس النظام، فهتتعود عليها بسرعة.</p>
+
+<h3>القائمة الجانبية</h3>
+<ul>
+  <li><span class="ui">Overview</span>: لوحة الأرقام والنشاط.</li>
+  <li>مجموعة <b>Build</b>: <span class="ui">Agents</span> و<span class="ui">Knowledge</span> و<span class="ui">Models</span>، ودي أدوات البناء.</li>
+  <li>مجموعة <b>Govern</b>: <span class="ui">Audit log</span> و<span class="ui">Settings</span>، ودي أدوات الإدارة والمراقبة.</li>
+  <li>تحت: <span class="ui">API reference</span> (توثيق الـ API التفاعلي)، وقائمة حسابك.</li>
+</ul>
+<p>فوق كل صفحة فيه مسار (breadcrumb) زي <span class="ui">Agents › HR Assistant</span>، تقدر تضغط عليه عشان ترجع خطوة.</p>
+
+<h3>البحث السريع (Command palette)</h3>
+<p>اضغط <kbd>Ctrl</kbd> + <kbd>K</kbd> (أو <kbd>⌘</kbd> + <kbd>K</kbd> على الماك) من أي مكان، أو اضغط خانة <span class="ui">Search…</span> في القائمة. اكتب جزء من أي اسم وهتلاقي:</p>
+<ul>
+  <li>الوكلاء وقواعد المعرفة بالاسم، والصفحات.</li>
+  <li>أوامر سريعة: <span class="ui">Create agent</span> و<span class="ui">Create knowledge base</span> وتبديل الثيم وتغيير اللغة.</li>
+</ul>
+<p>اتحرك بالأسهم <kbd>↑</kbd> <kbd>↓</kbd> وافتح بـ <kbd>Enter</kbd>.</p>
+<figure class="narrow" style="--w:52%"><img style="max-width:52%" src="img/34-palette-crop.jpg"><figcaption><b>شكل 4.1</b> البحث السريع: كتابة "hr" بتجيب الوكيل وقاعدة المعرفة</figcaption></figure>
+
+<h3>قائمة الحساب</h3>
+<div style="display:flex; gap:6mm; align-items:flex-start; break-inside:avoid">
+  <p style="flex:1">اضغط على اسمك أسفل القائمة الجانبية عشان تغيّر <span class="ui">Language</span> و<span class="ui">Theme</span> <span class="en">(Light / Dark / System)</span>، أو عشان تخرج بـ <span class="ui">Sign out</span>.</p>
+  <figure style="margin:0; width:38mm"><img style="max-height:52mm" src="img/37-user-menu-crop.jpg"><figcaption><b>شكل 4.2</b> قائمة الحساب</figcaption></figure>
+</div>
+
+<!-- ============ 5 ============ -->
+<h2><span class="num">05</span>الموديلات</h2>
+<p class="sub">صفحة <span class="ui">Models</span> هي المكان اللي بتربط فيه مصادر الذكاء الاصطناعي. كل التغييرات بتشتغل على طول من غير ما تعيد تشغيل المنصة. (الصفحة دي للمسؤول Admin بس.)</p>
+
+<h3>المزوّد المحلي الجاهز</h3>
+<p>لو شغّلت المنصة مع Ollama، هتلاقي مزوّد <span class="ui">Local (Ollama)</span> متضاف تلقائيًا ومعاه موديلين: موديل <b>Chat</b> للإجابات، وموديل <b>Embedding</b> للبحث في المستندات.</p>
+<figure><img src="img/04-models.jpg"><figcaption><b>شكل 5.1</b> صفحة الموديلات: المزوّد وتحته جدول موديلاته</figcaption></figure>
+
+<h3>اختبار الاتصال</h3>
+<p>اضغط <span class="ui">Test connection</span> جنب أي مزوّد. لو الاتصال سليم، الحالة هتبقى <span class="ui">Connected</span> وهيظهر عدد الموديلات المتاحة عنده.</p>
+<figure><img src="img/05-models-tested.jpg"><figcaption><b>شكل 5.2</b> بعد اختبار الاتصال بنجاح</figcaption></figure>
+
+<h3>إضافة مزوّد جديد (OpenAI / Gemini / متوافق مع OpenAI)</h3>
+<ol class="steps">
+  <li>اضغط <span class="ui">Add provider</span> فوق على اليمين.</li>
+  <li>اختار نوع المزوّد من <span class="ui">Provider type</span>:
+    <ul>
+      <li><span class="ui">Ollama (local)</span>: سيرفر Ollama تاني عندك.</li>
+      <li><span class="ui">OpenAI</span>: موديلات GPT، وهتحتاج API key من OpenAI.</li>
+      <li><span class="ui">Google Gemini</span>: موديلات Gemini من Google AI Studio.</li>
+      <li><span class="ui">OpenAI-compatible</span>: أي سيرفر بيتكلم بنفس API بتاع OpenAI، زي vLLM وLM Studio.</li>
+    </ul></li>
+  <li>اكتب اسم واضح في <span class="ui">Name</span>. الـ <span class="ui">Base URL</span> بيتملا تلقائيًا للمزودين المعروفين.</li>
+  <li>حط مفتاح المزوّد في <span class="ui">API key</span> واضغط <span class="ui">Create</span>.</li>
+</ol>
+<figure class="narrow"><img src="img/06-add-provider-crop.jpg"><figcaption><b>شكل 5.3</b> نافذة إضافة مزوّد، واختيار OpenAI</figcaption></figure>
+<div class="box"><b class="t">مفاتيح المزوّدين متخزنة مشفرة</b>
+<p>مفتاح OpenAI أو Gemini بيتشفر قبل ما يتخزن، ومش بيظهر تاني في الواجهة. لو عايز تغيّره افتح تعديل المزوّد (أيقونة القلم) واكتب المفتاح الجديد، ولو سبت الخانة فاضية هيفضل المفتاح القديم.</p></div>
+
+<h3>تحميل موديل محلي جديد من غير إعادة تشغيل</h3>
+<p>دي من أهم مميزات المنصة: تقدر تنزّل أي موديل من مكتبة Ollama والمنصة شغالة.</p>
+<ol class="steps">
+  <li>اضغط <span class="ui">Download model</span> جنب مزوّد Ollama.</li>
+  <li>اكتب اسم الموديل زي <code>llama3.2:3b</code>، أو اختار من <span class="ui">Popular models</span>.</li>
+  <li>حدد النوع: <span class="ui">Chat</span> أو <span class="ui">Embedding</span>. وممكن تكتب اسم عرض في <span class="ui">Display label</span>.</li>
+  <li>اضغط <span class="ui">Download</span>. هيظهر شريط تقدّم، وتقدر تضغط <span class="ui">Run in background</span> وتكمّل شغلك. أول ما التحميل يخلص، الموديل هيتسجل لوحده ويبقى جاهز للاستخدام.</li>
+</ol>
+<figure class="narrow"><img src="img/07-download-model-crop.jpg"><figcaption><b>شكل 5.4</b> تحميل موديل جديد على سيرفر Ollama</figcaption></figure>
+
+<h3>تسجيل موديل موجود عند المزوّد</h3>
+<p>لو الموديل موجود أصلًا عند المزوّد (زي <span class="en">gpt-4o-mini</span> في OpenAI)، اضغط <span class="ui">Add model</span> في جدول المزوّد. القائمة بتعرض الموديلات اللي المزوّد بيعلن عنها، وتقدر تكتب اسم بنفسك. بعدها اختار النوع واضغط <span class="ui">Add model</span>.</p>
+<figure class="narrow"><img src="img/08-add-model-crop.jpg"><figcaption><b>شكل 5.5</b> تسجيل موديل: المنصة بتقترح الموديلات المتاحة عند المزوّد</figcaption></figure>
+<div class="box warn"><b class="t">قبل ما تحذف موديل</b>
+<p>لو حذفت موديل مستخدم في وكيل أو قاعدة معرفة، هتحتاج تختار لهم موديل بديل. ولمزوّد Ollama فيه كمان اختيار <span class="ui">Delete from server</span> بيمسح ملفات الموديل من على السيرفر عشان يوفّر مساحة.</p></div>
+
+<!-- ============ 6 ============ -->
+<h2><span class="num">06</span>قواعد المعرفة</h2>
+<p class="sub">قاعدة المعرفة هي "مكتبة" الوكيل. أي مستند ترفعه بيتقسم لأجزاء ويتفهرس، والوكيل بيدوّر فيه قبل ما يجاوب.</p>
+
+<h3>إنشاء قاعدة معرفة</h3>
+<ol class="steps">
+  <li>من القائمة افتح <span class="ui">Knowledge</span> واضغط <span class="ui">New knowledge base</span>.</li>
+  <li>اكتب <span class="ui">Name</span> (مثلًا HR Policies) ووصف قصير في <span class="ui">Description</span>.</li>
+  <li>اختار <span class="ui">Embedding model</span>. ده الموديل اللي هيفهرس المستندات، ومينفعش يتغير بعدين، فاختاره كويس.</li>
+  <li>اختياري: من <span class="ui">Advanced settings</span> تقدر تظبط <span class="ui">Chunk size</span> (حجم الجزء بالحروف) و<span class="ui">Chunk overlap</span> (التداخل بين الأجزاء). القيم الافتراضية مناسبة لمعظم الحالات.</li>
+  <li>اضغط <span class="ui">Create</span>.</li>
+</ol>
+<div class="pair">
+  <figure><img src="img/09-knowledge-empty.jpg"><figcaption><b>شكل 6.1</b> صفحة المعرفة وهي فاضية</figcaption></figure>
+  <figure><img src="img/10-knowledge-create-crop.jpg"><figcaption><b>شكل 6.2</b> نافذة إنشاء قاعدة معرفة</figcaption></figure>
+</div>
+
+<h3>رفع المستندات</h3>
+<p>بعد الإنشاء هتفتح صفحة قاعدة المعرفة. فوق فيه بيانات القاعدة: موديل الفهرسة، وأبعاد الـ vectors، وإعدادات التقسيم، وعدد المستندات والأجزاء.</p>
+<ol class="steps">
+  <li>اسحب الملفات وارميها في مربع <span class="ui">Drop files here or click to browse</span>، أو اضغط <span class="ui">Browse files</span>.</li>
+  <li>الأنواع المدعومة: PDF وDOCX وTXT وMD وCSV وJSON وHTML، لحد 50 ميجا للملف، ولحد 20 ملف في المرة.</li>
+  <li>كل ملف بيبدأ بحالة <span class="ui">Queued</span>، وبعدين <span class="ui">Processing</span>، وأخيرًا <span class="ui">Ready</span>. القائمة بتتحدث لوحدها.</li>
+</ol>
+<figure><img src="img/12-knowledge-processing.jpg"><figcaption><b>شكل 6.3</b> المستندات أثناء المعالجة في الخلفية</figcaption></figure>
+<figure><img src="img/13-knowledge-ready.jpg"><figcaption><b>شكل 6.4</b> المستندات جاهزة، ومكتوب جنب كل ملف حجمه وعدد أجزائه</figcaption></figure>
+<div class="box tip"><b class="t">إدارة المستندات</b>
+<p>جنب كل مستند فيه زر <span class="ui">Re-index</span> بيعيد معالجته، وزر حذف. ولو مستند فشل (<span class="ui">Failed</span>)، سبب الفشل بيظهر تحت اسمه. أشهر الأسباب ملف PDF متصوّر (scanned) مفيهوش نص، أو ملف تالف. نفس الملف مش بيترفع مرتين في نفس القاعدة.</p></div>
+
+<h3>اختبار البحث (Test retrieval)</h3>
+<p>قبل ما تربط القاعدة بوكيل، جرّب تشوف المنصة هتلاقي إيه لسؤال معين:</p>
+<ol class="steps">
+  <li>اكتب سؤال في خانة <span class="ui">Ask a question…</span> في لوحة <span class="ui">Test retrieval</span>.</li>
+  <li>حدد عدد النتايج في <span class="ui">Top K</span> واضغط <span class="ui">Search</span>.</li>
+  <li>هتظهر الأجزاء الأقرب للسؤال مرتبة، ومعاها اسم الملف ورقم الجزء ونسبة التطابق (Score).</li>
+</ol>
+<figure><img src="img/14-retrieval.jpg"><figcaption><b>شكل 6.5</b> نتيجة اختبار البحث: أعلى نتيجة من hr-handbook.md وفيها الإجابة</figcaption></figure>
+
+<!-- ============ 7 ============ -->
+<h2><span class="num">07</span>الوكلاء</h2>
+<p class="sub">الوكيل هو المنتج النهائي اللي المستخدمين والتطبيقات بيتعاملوا معاه. كل وكيل ليه تعليماته وموديله ومعرفته ومفاتيحه.</p>
+
+<h3>إنشاء وكيل</h3>
+<ol class="steps">
+  <li>افتح <span class="ui">Agents</span> واضغط <span class="ui">New agent</span>.</li>
+  <li>اكتب <span class="ui">Name</span> و<span class="ui">Description</span>، واضغط <span class="ui">Create</span>. باقي الإعدادات بتتظبط بعد الإنشاء.</li>
+</ol>
+<figure class="narrow"><img src="img/16-agent-create-crop.jpg"><figcaption><b>شكل 7.1</b> إنشاء وكيل جديد</figcaption></figure>
+
+<h3>صفحة الوكيل</h3>
+<p>فوق في صفحة الوكيل هتلاقي اسمه، والموديل المستخدم، وعدد قواعد المعرفة والمفاتيح. وتحتهم 4 تبويبات:</p>
+<table>
+  <tr><th style="width:24%">التبويب</th><th>فيه إيه</th></tr>
+  <tr><td><span class="ui">Setup</span></td><td>التعليمات والموديل وقواعد المعرفة ورسالة الترحيب.</td></tr>
+  <tr><td><span class="ui">Playground</span></td><td>شات لتجربة الوكيل، وسجل المحادثات.</td></tr>
+  <tr><td><span class="ui">API</span></td><td>الـ endpoint ومفاتيح الـ API وأمثلة الكود.</td></tr>
+  <tr><td><span class="ui">Danger zone</span></td><td>حذف الوكيل نهائيًا. بيظهر للي عندهم صلاحية التعديل بس.</td></tr>
+</table>
+
+<h3>ضبط الوكيل (Setup)</h3>
+<figure><img src="img/18-agent-setup-filled.jpg"><figcaption><b>شكل 7.2</b> تبويب Setup. شريط الحفظ بيظهر تحت أول ما تغيّر أي حاجة</figcaption></figure>
+<h4>Instructions (التعليمات)</h4>
+<p>ده "الـ system prompt": بتقول فيه للوكيل هو مين، وبيجاوب إزاي، وإيه اللي مايعملوش. مثال كويس:</p>
+<pre>You are the HR assistant for our company. Answer briefly and only from the HR
+policies. If the answer is not in the policies, say you do not know and suggest
+contacting HR.</pre>
+<h4>Welcome message</h4>
+<p>رسالة بتظهر للمستخدم في أول كل محادثة جديدة، وهي اختيارية.</p>
+<h4>General</h4>
+<p>اسم الوكيل ووصفه.</p>
+<h4>Model</h4>
+<ul>
+  <li><span class="ui">Chat model</span>: الموديل اللي هيكتب الإجابات.</li>
+  <li><span class="ui">Temperature</span>: الرقم الأقل (زي 0.2–0.3) بيدّي إجابات أدق وثابتة، ودي الأنسب لأسئلة السياسات. الرقم الأعلى بيخلي الإجابات أكتر إبداعًا.</li>
+  <li><span class="ui">Retrieved chunks (top K)</span>: عدد الأجزاء اللي بتتجاب من المعرفة لكل سؤال. 4–6 رقم مناسب.</li>
+  <li><span class="ui">Max response tokens</span>: حد أقصى لطول الإجابة. لو سبته فاضي، الموديل هيستخدم الحد بتاعه.</li>
+</ul>
+<h4>Knowledge</h4>
+<p>علّم على قواعد المعرفة اللي الوكيل يجاوب منها. ممكن تختار أكتر من قاعدة، حتى لو كل واحدة متفهرسة بـ embedding model مختلف. المنصة بتدوّر في كل قاعدة بموديلها وبعدين تجمع النتايج.</p>
+<h4>الحفظ</h4>
+<p>أول ما تعدّل أي حاجة هيظهر شريط <span class="ui">You have unsaved changes</span> تحت. اضغط <span class="ui">Save changes</span> للحفظ، أو <span class="ui">Discard</span> عشان ترجع للإعدادات المحفوظة.</p>
+
+<h3>قائمة الوكلاء</h3>
+<p>صفحة <span class="ui">Agents</span> بتعرض كل الوكلاء في جدول فيه الموديل وعدد قواعد المعرفة وعدد المفاتيح وآخر تعديل. فيه كمان خانة بحث، والضغط على أي صف بيفتح الوكيل.</p>
+<figure><img src="img/28-agents-list.jpg"><figcaption><b>شكل 7.3</b> جدول الوكلاء</figcaption></figure>
+<div class="box warn"><b class="t">حذف وكيل (Danger zone)</b>
+<p>حذف الوكيل بيمسح كل محادثاته وبيلغي كل مفاتيح الـ API بتاعته فورًا، وده مالوش رجوع. عشان كده المنصة بتطلب منك تكتب اسم الوكيل للتأكيد.</p></div>
+
+<!-- ============ 8 ============ -->
+<h2><span class="num">08</span>الـ Playground: تجربة الوكيل</h2>
+<p class="sub">قبل ما تدّي الوكيل لحد، جرّبه بنفسك هنا. أي تعديل في الـ Setup بيظهر أثره في الـ Playground على طول.</p>
+
+<ol class="steps">
+  <li>افتح تبويب <span class="ui">Playground</span> في صفحة الوكيل، أو اضغط زرار <span class="ui">Playground</span> اللي فوق.</li>
+  <li>اكتب سؤالك في الخانة اللي تحت. <kbd>Enter</kbd> بيبعت، و<kbd>Shift</kbd> + <kbd>Enter</kbd> بيعمل سطر جديد.</li>
+  <li>الإجابة بتظهر وهي بتتكتب كلمة كلمة (streaming)، وتقدر توقفها بزر الإيقاف.</li>
+</ol>
+<div class="pair">
+  <figure><img src="img/19-playground-empty.jpg"><figcaption><b>شكل 8.1</b> محادثة جديدة فيها رسالة الترحيب</figcaption></figure>
+  <figure><img src="img/20-playground-thinking.jpg"><figcaption><b>شكل 8.2</b> الوكيل بيدوّر في المعرفة ويحضّر الإجابة</figcaption></figure>
+</div>
+<figure><img src="img/21-playground-answer.jpg"><figcaption><b>شكل 8.3</b> الإجابة مبنية على المستندات: 21 يوم إجازة، والعمل عن بُعد يومين في الأسبوع</figcaption></figure>
+
+<h3>مصادر الإجابة (Sources)</h3>
+<p>تحت كل إجابة فيه <span class="ui">Sources (n)</span>. اضغط عليها هتظهر الملفات اللي اتاخدت منها الإجابة، ولو ضغطت على أي ملف هيظهر النص بالظبط ورقم الجزء ونسبة التطابق. كده تقدر تتأكد إن الإجابة صح ومش متألفة.</p>
+<figure><img src="img/22-playground-sources.jpg"><figcaption><b>شكل 8.4</b> عرض المصدر: الفقرة من hr-handbook.md اللي اتبنت عليها الإجابة</figcaption></figure>
+
+<h3>سجل المحادثات</h3>
+<p>على الجنب فيه <span class="ui">History</span> بكل المحادثات. اضغط <span class="ui">New chat</span> عشان تبدأ محادثة جديدة. المحادثات اللي جاية من الـ API بتظهر هنا كمان وعليها علامة <span class="ui">API</span>، فتقدر تراجع اللي المستخدمين بيسألوه من التطبيقات.</p>
+<figure><img src="img/27-playground-history.jpg"><figcaption><b>شكل 8.5</b> سجل المحادثات، وفيه محادثة جاية من الـ API</figcaption></figure>
+<div class="box tip"><b class="t">مين يشوف المحادثات؟</b>
+<p>كل مستخدم بيشوف محادثاته هو بس. المسؤول (Admin) والمحرّر (Editor) بيشوفوا كل محادثات الوكيل، ومنها محادثات الـ API.</p></div>
+
+<!-- ============ 9 ============ -->
+<h2><span class="num">09</span>الـ API: ربط تطبيقاتك بالوكيل</h2>
+<p class="sub">كل وكيل ليه API متوافق مع OpenAI. يعني أي تطبيق أو مكتبة شغالة مع OpenAI تقدر تكلّم الوكيل بتغيير العنوان والمفتاح بس.</p>
+
+<h3>تبويب API</h3>
+<ul>
+  <li><span class="ui">Base URL</span>: عنوان الـ API، وهو عنوان المنصة وبعده <code>/v1</code>.</li>
+  <li><span class="ui">Agent ID</span>: معرّف الوكيل.</li>
+  <li><span class="ui">API keys</span>: مفاتيح الوكيل.</li>
+  <li><span class="ui">Code samples</span>: أمثلة جاهزة بـ cURL وPython وJavaScript.</li>
+</ul>
+<figure><img src="img/26-api-tab-keys.jpg"><figcaption><b>شكل 9.1</b> تبويب API: العنوان، والمفاتيح، وأمثلة الكود</figcaption></figure>
+
+<h3>إنشاء مفتاح API</h3>
+<ol class="steps">
+  <li>اضغط <span class="ui">Create key</span>.</li>
+  <li>اكتب اسم يوضح مين هيستخدم المفتاح في <span class="ui">Key name</span> (مثلًا HR portal)، واختار مدة الصلاحية من <span class="ui">Expiry</span>.</li>
+  <li>اضغط <span class="ui">Create</span>.</li>
+  <li>المفتاح هيظهر <b>مرة واحدة بس</b>. اضغط <span class="ui">Copy</span> واحفظه في مكان آمن، وبعدين اضغط <span class="ui">I have copied it</span>.</li>
+</ol>
+<div class="pair">
+  <figure><img src="img/24-api-key-create-crop.jpg"><figcaption><b>شكل 9.2</b> إنشاء مفتاح</figcaption></figure>
+  <figure><img src="img/25-api-key-created-crop.jpg"><figcaption><b>شكل 9.3</b> المفتاح بيظهر مرة واحدة (مخفي في الصورة)</figcaption></figure>
+</div>
+<div class="box warn"><b class="t">تعامل مع المفتاح زي كلمة السر</b>
+<p>المنصة مش بتحتفظ بالمفتاح نفسه، بتحتفظ بـ hash منه بس، فمش هتقدر تشوفه تاني. لو ضاع منك، اعمل مفتاح جديد واحذف القديم. ولو حذفت مفتاح، أي تطبيق بيستخدمه هيتقطع عنه الوصول فورًا. حط المفتاح في متغير بيئة زي <code>WORKBOOK_API_KEY</code>، ومتكتبوش جوه الكود.</p></div>
+
+<h3>مثال: cURL</h3>
+<pre>curl http://localhost:8080/v1/chat/completions \
+  -H <span class="s">"Authorization: Bearer $WORKBOOK_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"model": "agent", "messages": [{"role": "user", "content": "What is the monthly taxi limit?"}]}'</span></pre>
+<p>الرد بييجي بنفس شكل رد OpenAI، وزيادة عليه حقل <code>citations</code> فيه المصادر:</p>
+<pre>{
+  <span class="k">"object"</span>: <span class="s">"chat.completion"</span>,
+  <span class="k">"choices"</span>: [{
+    <span class="k">"message"</span>: { <span class="k">"role"</span>: <span class="s">"assistant"</span>, <span class="k">"content"</span>: <span class="s">"The monthly taxi limit is 600 EGP."</span> },
+    <span class="k">"finish_reason"</span>: <span class="s">"stop"</span>
+  }],
+  <span class="k">"usage"</span>: { <span class="k">"prompt_tokens"</span>: 357, <span class="k">"completion_tokens"</span>: 13, <span class="k">"total_tokens"</span>: 370 },
+  <span class="k">"citations"</span>: [{ <span class="k">"filename"</span>: <span class="s">"expense-limits.csv"</span>, <span class="k">"chunk_index"</span>: 0, <span class="k">"score"</span>: 0.6263, ... }]
+}</pre>
+<p class="keep">الرد ده جه فعلًا من الوكيل التجريبي اللي في الصور: الإجابة اتاخدت من ملف <span class="en">expense-limits.csv</span>.</p>
+
+<h3>مثال: Python بمكتبة OpenAI الرسمية</h3>
+<pre><span class="k">from</span> openai <span class="k">import</span> OpenAI
+<span class="k">import</span> os
+
+client = OpenAI(base_url=<span class="s">"http://localhost:8080/v1"</span>, api_key=os.environ[<span class="s">"WORKBOOK_API_KEY"</span>])
+reply = client.chat.completions.create(
+    model=<span class="s">"agent"</span>,   <span class="c"># أي قيمة: المفتاح هو اللي بيحدد الوكيل</span>
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"How many annual leave days do I get?"</span>}],
+)
+print(reply.choices[0].message.content)</pre>
+
+<h3>الـ Endpoints المتاحة</h3>
+<table>
+  <tr><th style="width:36%">Endpoint</th><th>الاستخدام</th></tr>
+  <tr><td><code>POST /v1/chat/completions</code></td><td>متوافق مع OpenAI. بتبعت فيه المحادثة كاملة (<code>messages</code>)، وبيدعم <code>"stream": true</code>. رسايل الـ system اللي بتيجي من التطبيق بتتجاهل عشان تعليمات الوكيل تفضل هي المتحكمة.</td></tr>
+  <tr><td><code>POST /v1/chat</code></td><td>أبسط: بتبعت <code>{"message": "..."}</code>، والمنصة بتحفظ المحادثة عندها وترجعلك <code>conversation_id</code>. ابعته في الطلب اللي بعده عشان تكمّل نفس المحادثة.</td></tr>
+  <tr><td><code>GET /v1/models</code></td><td>بيرجع الوكيل المرتبط بالمفتاح.</td></tr>
+</table>
+<pre><span class="c"># الـ endpoint البسيط مع متابعة المحادثة</span>
+curl http://localhost:8080/v1/chat -H <span class="s">"Authorization: Bearer $WORKBOOK_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"message": "Can I work remotely?", "conversation_id": "&lt;من الرد السابق&gt;"}'</span></pre>
+<div class="box"><b class="t">حدود الاستخدام</b>
+<p>كل مفتاح ليه حد أقصى لعدد الطلبات في الدقيقة عشان يحمي السيرفر. لو الحد اتعدّى، الرد هيبقى <code>429</code>، واستنى شوية وحاول تاني. وكل طلب بيتسجّل في محادثات الوكيل بعلامة API.</p></div>
+
+<!-- ============ 10 ============ -->
+<h2><span class="num">10</span>لوحة النظرة العامة</h2>
+<p class="sub">صفحة <span class="ui">Overview</span> بتلخّص حالة المنصة كلها في شاشة واحدة.</p>
+<figure><img src="img/29-overview.jpg"><figcaption><b>شكل 10.1</b> النظرة العامة بعد بناء أول وكيل</figcaption></figure>
+<ul>
+  <li><b>الأرقام فوق:</b> عدد الوكلاء، وقواعد المعرفة ومستنداتها، والموديلات (Chat وEmbedding)، والمحادثات ومنها اللي جاي من الـ API.</li>
+  <li><b>Activity:</b> رسم بياني لعدد الإجابات في آخر 7 أيام، ومعاه إجمالي التوكنز ومحادثات الـ API. حط الماوس على أي عمود عشان تشوف تفاصيل اليوم.</li>
+  <li><b>Quick start:</b> قائمة بالأربع خطوات الأساسية. بتظهر لحد ما تخلّصها كلها، وبعدين بتختفي.</li>
+  <li><b>Recent agents:</b> آخر الوكلاء اللي اتعدلوا. اضغط على أي وكيل عشان تفتحه.</li>
+</ul>
+
+<!-- ============ 11 ============ -->
+<h2><span class="num">11</span>المستخدمين والصلاحيات</h2>
+<p class="sub">من <span class="ui">Settings</span> بتدير حسابك وتفضيلاتك. والمسؤول بيضيف المستخدمين ويحدد صلاحياتهم من نفس الصفحة.</p>
+
+<h3>الأدوار والصلاحيات</h3>
+<table>
+  <tr><th style="width:18%">الدور</th><th>يقدر يعمل إيه</th></tr>
+  <tr><td><span class="ui">Viewer</span></td><td>يتصفح المنصة ويجرّب الوكلاء في الـ Playground.</td></tr>
+  <tr><td><span class="ui">Editor</span></td><td>كل اللي فوق، وكمان ينشئ ويعدّل قواعد المعرفة والوكلاء، ويدير مفاتيح الـ API.</td></tr>
+  <tr><td><span class="ui">Admin</span></td><td>كل اللي فوق، وكمان يدير المزودين والموديلات والمستخدمين، ويشوف سجل التدقيق.</td></tr>
+</table>
+
+<h3>الإعدادات</h3>
+<figure><img src="img/30-settings.jpg"><figcaption><b>شكل 11.1</b> الإعدادات: الملف الشخصي، والتفضيلات، وتغيير كلمة السر</figcaption></figure>
+<ul>
+  <li><b>Profile:</b> اسمك وإيميلك ودورك وتاريخ انضمامك.</li>
+  <li><b>Preferences:</b> لغة الواجهة (English / العربية) والثيم.</li>
+  <li><b>Password:</b> لتغيير كلمة السر، اكتب الحالية والجديدة واضغط <span class="ui">Change password</span>. هيحصل تسجيل خروج من كل الأجهزة.</li>
+</ul>
+
+<h3>إضافة مستخدم</h3>
+<ol class="steps">
+  <li>في قسم <span class="ui">Users</span> اضغط <span class="ui">Add user</span>.</li>
+  <li>اكتب <span class="ui">Full name</span> و<span class="ui">Email</span> وكلمة سر مبدئية.</li>
+  <li>اختار <span class="ui">Role</span> واضغط <span class="ui">Add user</span>.</li>
+  <li>ابعت للمستخدم بياناته بطريقة آمنة، واطلب منه يغيّر كلمة السر من الإعدادات أول ما يدخل.</li>
+</ol>
+<div class="pair">
+  <figure><img src="img/31-add-user-crop.jpg"><figcaption><b>شكل 11.2</b> إضافة مستخدم بدور Editor</figcaption></figure>
+  <figure><img src="img/32-users.jpg"><figcaption><b>شكل 11.3</b> جدول المستخدمين</figcaption></figure>
+</div>
+<p>من جدول المستخدمين تقدر تعدّل دور أي مستخدم، أو توقف حسابه (<span class="ui">Account active</span>). المستخدم الموقوف مايقدرش يدخل، وجلساته المفتوحة بتتقفل فورًا. وفيه كمان زر حذف المستخدم نهائيًا.</p>
+
+<!-- ============ 12 ============ -->
+<h2><span class="num">12</span>سجل التدقيق</h2>
+<p class="sub">صفحة <span class="ui">Audit log</span> (للمسؤول بس) بتسجّل كل عملية مهمة: مين عمل إيه، وإمتى، ومن أنهي IP.</p>
+<figure><img src="img/33-audit.jpg"><figcaption><b>شكل 12.1</b> سجل التدقيق: الأحدث فوق</figcaption></figure>
+<ul>
+  <li><b>بيتسجل فيه:</b> الدخول والخروج، وإنشاء وتعديل وحذف الوكلاء وقواعد المعرفة والمستندات، وإنشاء وحذف المفاتيح، وتغييرات المستخدمين والمزودين، ومحاولات إعادة استخدام جلسة مسروقة.</li>
+  <li><b>الفلترة:</b> اختار نوع عملية معيّن من قائمة <span class="ui">All actions</span>، أو اكتب في <span class="ui">Filter this page</span>.</li>
+  <li><b>التفاصيل:</b> اضغط على أي صف عشان تشوف تفاصيل العملية كاملة.</li>
+  <li>اتحرك بين الصفحات بـ <span class="ui">Previous</span> و<span class="ui">Next</span>، وحدّث السجل بـ <span class="ui">Refresh</span>.</li>
+</ul>
+
+<!-- ============ 13 ============ -->
+<h2><span class="num">13</span>اللغة العربية والوضع الداكن</h2>
+<p class="sub">الواجهة كلها متاحة بالعربي واتجاهها بيبقى من اليمين لليسار، ومتاحة كمان بالوضع الفاتح والداكن. كل مستخدم بيختار اللي يناسبه، والاختيار بيتحفظ على جهازه.</p>
+<p>غيّر اللغة من قائمة الحساب، أو من <span class="ui">Settings › Preferences</span>، أو من البحث السريع (<span class="ui">Switch to Arabic</span>).</p>
+<figure><img src="img/35-ar-dark-overview.jpg"><figcaption><b>شكل 13.1</b> النظرة العامة بالعربي والوضع الداكن</figcaption></figure>
+<figure><img src="img/36-ar-dark-agent.jpg"><figcaption><b>شكل 13.2</b> صفحة الوكيل والـ Playground بالعربي</figcaption></figure>
+<div class="box tip"><b class="t">الوكيل بيرد بلغة السؤال</b>
+<p>لغة الواجهة مالهاش علاقة بلغة إجابات الوكيل. لو عايز الوكيل يرد بالعربي دايمًا، اكتب ده في تعليماته، مثلًا: "جاوب دايمًا باللغة العربية". خلي بالك إن الموديلات المحلية الصغيرة أداؤها في العربي أضعف من الموديلات الكبيرة.</p></div>
+
+<!-- ============ 14 ============ -->
+<h2><span class="num">14</span>حل المشاكل وأفضل الممارسات</h2>
+<p class="sub">أشهر المواقف اللي ممكن تقابلها وحلها.</p>
+
+<table>
+  <tr><th style="width:34%">المشكلة</th><th>الحل</th></tr>
+  <tr><td>الوكيل بيقول "This agent has no chat model"</td><td>افتح <span class="ui">Setup</span> واختار <span class="ui">Chat model</span>، ولو مفيش موديلات، أضف واحد من صفحة Models.</td></tr>
+  <tr><td>الإجابة بطيئة جدًا</td><td>الموديلات المحلية على CPU بطيئة. استخدم موديل أصغر، أو سيرفر فيه GPU، أو مزوّد سحابي. وقلّل <span class="ui">top K</span> و<span class="ui">Max response tokens</span>.</td></tr>
+  <tr><td>الوكيل بيقول "لا أعرف" والمعلومة موجودة</td><td>جرّب السؤال في <span class="ui">Test retrieval</span>. لو الجزء الصح مش ظاهر، زوّد <span class="ui">top K</span>، أو صغّر <span class="ui">Chunk size</span> في قاعدة معرفة جديدة، أو اكتب المستند بعناوين أوضح.</td></tr>
+  <tr><td>مستند حالته <span class="ui">Failed</span></td><td>اقرا سبب الفشل تحت اسم الملف. لو ملف PDF متصوّر، حوّله لنص بـ OCR الأول. ولو الخطأ كان اتصال بالموديل، اضغط <span class="ui">Re-index</span> بعد ما تتأكد إن المزوّد شغال.</td></tr>
+  <tr><td>المزوّد حالته <span class="ui">Connection failed</span></td><td>راجع <span class="ui">Base URL</span> والـ API key، وإن السيرفر يقدر يوصل للمزوّد (الشبكة أو البروكسي).</td></tr>
+  <tr><td>التطبيق بياخد <code>401</code></td><td>المفتاح غلط أو انتهت صلاحيته أو اتحذف. اعمل مفتاح جديد.</td></tr>
+  <tr><td>التطبيق بياخد <code>429</code></td><td>عدّيت حد الطلبات في الدقيقة. استنى شوية، أو وزّع الطلبات على أكتر من مفتاح.</td></tr>
+  <tr><td>نسيت كلمة السر</td><td>اطلب من أي Admin يعدّل حسابك من <span class="ui">Settings › Users</span>.</td></tr>
+</table>
+
+<h3>أفضل الممارسات</h3>
+<ul>
+  <li><b>وكيل لكل موضوع:</b> وكيل للموارد البشرية، ووكيل للدعم الفني، وهكذا. التعليمات المركّزة بتدّي إجابات أدق.</li>
+  <li><b>تعليمات واضحة:</b> قول للوكيل يجاوب من المعرفة بس، ويقول "لا أعرف" لو المعلومة مش موجودة.</li>
+  <li><b>مستندات نضيفة:</b> عناوين واضحة، ومن غير نسخ مكررة أو قديمة. احذف النسخة القديمة لما ترفع الجديدة.</li>
+  <li><b>جرّب قبل ما تنشر:</b> استخدم <span class="ui">Test retrieval</span> والـ Playground بأسئلة حقيقية من المستخدمين.</li>
+  <li><b>مفتاح لكل تطبيق:</b> سمّي كل مفتاح باسم التطبيق اللي بيستخدمه، عشان تقدر تلغيه لوحده من غير ما تأثر على الباقي.</li>
+  <li><b>أقل صلاحية لازمة:</b> خلي معظم المستخدمين <span class="ui">Viewer</span>، والـ <span class="ui">Admin</span> لعدد قليل.</li>
+  <li><b>راجع سجل التدقيق</b> بشكل دوري، وراجع محادثات الـ API عشان تحسّن التعليمات والمستندات.</li>
+</ul>
+
+<div class="box" style="margin-top:8mm"><b class="t">توثيق الـ API التفصيلي</b>
+<p>كل الـ endpoints موثقة بشكل تفاعلي من رابط <span class="ui">API reference</span> في القائمة الجانبية (متاح في بيئة التطوير).</p></div>
+
+</body>
+</html>
