@@ -5,6 +5,7 @@ through the `web` nginx container on the same origin:
 
 - **Console API** — `/api/*` — used by the Workbook web UI. Auth: `Authorization: Bearer <access token>` (short-lived JWT) plus an httpOnly refresh cookie — see *Authentication* below.
 - **Public API** — `/v1/*` — used by external apps to talk to an agent. Auth: `Authorization: Bearer wb-<agent api key>`.
+  Document projects have their own keys (`wbd-…`) and endpoints under `/v1/documents` — see [DOCUMENTS.md](DOCUMENTS.md).
 
 Conventions:
 - IDs are UUID strings. Timestamps are ISO-8601 UTC strings.
@@ -12,7 +13,7 @@ Conventions:
 - Request bodies reject unknown fields (422).
 - Errors: HTTP 4xx/5xx with body `{"detail": "human readable message", "code": "machine_code"}`.
   Codes: `bad_request`, `validation_error` (422), `unauthorized` (401), `forbidden` (403), `not_found` (404),
-  `conflict` (409), `payload_too_large` (413), `rate_limited` (429, with `Retry-After`), `upstream_error` (model provider failure), `http_error`, `internal_error`.
+  `conflict` (409), `payload_too_large` (413), `rate_limited` (429, with `Retry-After`), `upstream_error` (model provider failure), `no_reading_model` (409, no OCR model linked), `http_error`, `internal_error`.
 - 401 = not authenticated (missing/expired access token or revoked session); 403 = authenticated but the role lacks the permission.
 
 ---
@@ -47,6 +48,7 @@ and the UI hides controls the user lacks.
 | `providers:view` | ✓ | ✓ | ✓ |
 | `knowledge:manage` | ✓ | ✓ | |
 | `knowledge:view` | ✓ | ✓ | ✓ |
+| `documents:manage` | ✓ | ✓ | |
 | `agents:manage` | ✓ | ✓ | |
 | `agents:use` | ✓ | ✓ | ✓ |
 | `api_keys:manage` | ✓ | ✓ | |
@@ -65,13 +67,13 @@ type User = {
 type Me = User & { permissions: string[] }   // e.g. ["agents:use", "knowledge:view", …]
 type TokenResponse = { access_token: string; token_type: "bearer"; expires_in: number; user: Me }
 
-type ProviderKind = "ollama" | "openai" | "gemini" | "openai_compatible"
+type ProviderKind = "ollama" | "openai" | "gemini" | "openai_compatible" | "ocr_server"
 type Provider = {
   id: string; name: string; kind: ProviderKind; base_url: string;
   has_api_key: boolean; model_count: number; created_at: string
 }
 
-type ModelType = "chat" | "embedding"
+type ModelType = "chat" | "embedding" | "rerank" | "ocr"   // "ocr" only on "ocr_server", and nothing else there
 type Model = {
   id: string; provider_id: string; provider_name: string; provider_kind: ProviderKind;
   name: string;            // model id at the provider, e.g. "qwen2.5:1.5b"
@@ -161,7 +163,8 @@ Permission needed is noted per section; reads of a resource need its `:view`/`:u
 
 Recorded actions: `auth.login`, `auth.login_failed`, `auth.refresh_reuse_detected`, `setup.completed`, `user.created|updated|deleted|password_changed`,
 `provider.created|updated|deleted|bootstrapped`, `model.added|removed|pull_started|deleted_from_server`,
-`knowledge.created|deleted|documents_uploaded|document_deleted|ingest_document`, `agent.created|deleted`, `api_key.created|revoked`.
+`knowledge.created|deleted|documents_uploaded|document_deleted|ingest_document`, `agent.created|deleted`, `api_key.created|revoked`,
+`documents.project_created|project_updated|project_deleted|files_uploaded|file_deleted|routing_changed|training_started|model_activated|model_deleted|result_reviewed`.
 
 ### Model providers & models (writes, test, remote-models and pull need `providers:manage`)
 | Method | Path | Body | Returns |
@@ -175,7 +178,7 @@ Recorded actions: `auth.login`, `auth.login_failed`, `auth.refresh_reuse_detecte
 | GET | `/api/providers/{id}/remote-models` | – | `{ name: string }[]` — models the provider reports |
 | POST | `/api/providers/{id}/pull` | `{ name, type?: "chat"\|"embedding", label? }` | **SSE stream** — Ollama only. Downloads the model into the running Ollama server (no restart). Events: `{"type":"progress","status":"pulling …","completed":123,"total":456}` (completed/total may be null), then `{"type":"done","model": Model \| null}` (model is registered when `type` was given) or `{"type":"error","message":"…"}` |
 | DELETE | `/api/providers/{id}/local-models?name=<model>` | – | `204` — Ollama only. Deletes the model from the Ollama server's disk and removes it from Workbook. 409 if a knowledge base uses it |
-| GET | `/api/models?type=chat\|embedding` | – | `Model[]` |
+| GET | `/api/models?type=chat\|embedding\|rerank\|ocr` | – | `Model[]` |
 | POST | `/api/models` | `{ provider_id, name, label?, type }` | `Model` |
 | PATCH | `/api/models/{id}` | `{ label }` | `Model` |
 | DELETE | `/api/models/{id}` | – | `204` |
@@ -211,6 +214,34 @@ Users with `agents:manage` see every conversation of an agent; everyone else see
 | GET | `/api/agents/{id}/conversations` | – | `Conversation[]` (newest first) |
 | GET | `/api/conversations/{id}/messages` | – | `Message[]` |
 | DELETE | `/api/conversations/{id}` | – | `204` |
+
+### Document projects (`documents:manage`; keys need `api_keys:manage`)
+All paths start with `/api/documents`. Concepts, limits and the public API: [DOCUMENTS.md](DOCUMENTS.md).
+
+| Method | Path | Body / query | Returns |
+|---|---|---|---|
+| GET, POST | `/projects` | `?kind=` · `{ kind: "classification"\|"extraction", name, slug, description?, reading_model_id? }` | projects · `201` |
+| GET, PATCH, DELETE | `/projects/{id}` | `{ name?, description?, reading_model_id?, min_confidence? }` | project; DELETE is 409 while a type links to it |
+| GET, POST | `/projects/{id}/types` | `{ name }` | document types (classification) |
+| PATCH, DELETE | `/projects/{id}/types/{type_id}` | `{ name?, min_confidence?, extraction_project_id? }` | type |
+| GET, POST | `/projects/{id}/fields` | `{ name, kind, value_type?, columns? }` | fields (extraction) |
+| PATCH, DELETE | `/projects/{id}/fields/{field_id}` | – | field |
+| GET, POST, PATCH | `/projects/{id}/files` | multipart `files` (≤ 20), `doc_type_id?` · `{ file_ids, doc_type_id?, held_out? }` | files |
+| DELETE | `/projects/{id}/files/{file_id}` | – | `204` |
+| GET | `/projects/{id}/files/{file_id}/pages/{n}/image` | `?thumbnail=32..800` | image |
+| GET | `/projects/{id}/files/{file_id}/pages/{n}/words` | – | recognised words, or `null` before reading |
+| POST | `/projects/{id}/files/{file_id}/read` | – | `202`, reads the file in the background |
+| GET, PUT | `/projects/{id}/files/{file_id}/labels` | `{ labels }` replaces all labels of the file | labels |
+| GET | `/projects/{id}/readiness` | – | what is missing before training |
+| POST | `/projects/{id}/models` | `{ name, description? }` | `202`, trains a new version |
+| GET | `/models` | `?project_id=` | trained models with quality metrics |
+| POST | `/models/{model_id}/activate` | – | model in use |
+| DELETE | `/models/{model_id}` | – | `204`; 409 for the one in use |
+| POST | `/models/{model_id}/runs` | multipart `file`, `workflow?`, `expected_type?`, `pages?`, `split?` | `202` test run |
+| GET | `/projects/{id}/runs` | `?status=&limit=` | runs |
+| GET, DELETE | `/projects/{id}/runs/{run_id}` | – | run with its `response` |
+| POST | `/projects/{id}/runs/{run_id}/review` | `{ doc_type: string \| null }` (`null` rejects) | run |
+| GET, POST, DELETE | `/projects/{id}/keys[/{key_id}]` | `{ name, expires_in_days? }` | as for agents, below |
 
 ### API keys (`api_keys:manage`, including listing)
 | Method | Path | Body | Returns |

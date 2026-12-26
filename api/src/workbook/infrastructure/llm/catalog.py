@@ -23,6 +23,8 @@ KINDS: dict[str, ProviderKind] = {
         ProviderKind("openai", "OpenAI", "https://api.openai.com/v1", True),
         ProviderKind("gemini", "Google Gemini", "https://generativelanguage.googleapis.com/v1beta/openai", True),
         ProviderKind("openai_compatible", "OpenAI-compatible", "", False),
+        # Reads page images for document projects; serves only `ocr` models (see infrastructure/ocr).
+        ProviderKind("ocr_server", "OCR server", "", False),
     )
 }
 

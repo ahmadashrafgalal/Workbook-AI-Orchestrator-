@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Library,
   Plus,
+  ScanText,
   ScrollText,
   Search,
   Settings,
@@ -19,6 +20,7 @@ import { useAuth } from "../../context/auth";
 import { useTheme } from "../../context/theme";
 import { api } from "../../lib/api";
 import type { Agent, KnowledgeBase } from "../../lib/types";
+import type { DocProject } from "../../lib/documents";
 import { cn } from "../../lib/utils";
 import { AgentGlyph } from "../ui/AgentGlyph";
 
@@ -54,6 +56,7 @@ export function CommandPalette({
   const [active, setActive] = useState(0);
   const [agents, setAgents] = useState<Agent[]>([]);
   const [kbs, setKbs] = useState<KnowledgeBase[]>([]);
+  const [docProjects, setDocProjects] = useState<DocProject[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -66,9 +69,14 @@ export function CommandPalette({
     api
       .get<KnowledgeBase[]>("/api/knowledge", ctrl.signal)
       .then(setKbs, () => {});
+    if (can("documents:manage")) {
+      api
+        .get<DocProject[]>("/api/documents/projects", ctrl.signal)
+        .then(setDocProjects, () => {});
+    }
     requestAnimationFrame(() => inputRef.current?.focus());
     return () => ctrl.abort();
-  }, [open]);
+  }, [open, can]);
 
   const commands = useMemo<Command[]>(() => {
     const go = (to: string) => () => navigate(to);
@@ -95,6 +103,17 @@ export function CommandPalette({
         icon: icon(Library),
         run: go("/knowledge"),
       },
+      ...(can("documents:manage")
+        ? [
+            {
+              id: "p-documents",
+              group: t.palette.pages,
+              label: t.nav.documents,
+              icon: icon(ScanText),
+              run: go("/documents"),
+            },
+          ]
+        : []),
       {
         id: "p-models",
         group: t.palette.pages,
@@ -136,6 +155,14 @@ export function CommandPalette({
         icon: icon(Library),
         run: go(`/knowledge/${k.id}`),
       })),
+      ...docProjects.map((p) => ({
+        id: `d-${p.id}`,
+        group: t.palette.documents,
+        label: p.name,
+        hint: p.slug,
+        icon: icon(ScanText),
+        run: go(`/documents/${p.id}`),
+      })),
       ...(can("agents:manage")
         ? [
             {
@@ -158,6 +185,17 @@ export function CommandPalette({
             },
           ]
         : []),
+      ...(can("documents:manage")
+        ? [
+            {
+              id: "x-documents",
+              group: t.palette.actions,
+              label: t.palette.newDocuments,
+              icon: icon(Plus),
+              run: go("/documents?new=1"),
+            },
+          ]
+        : []),
       {
         id: "x-theme",
         group: t.palette.actions,
@@ -174,7 +212,7 @@ export function CommandPalette({
       },
     ];
     return list;
-  }, [agents, kbs, can, navigate, t, toggle, toggleLang]);
+  }, [agents, kbs, docProjects, can, navigate, t, toggle, toggleLang]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -6,8 +6,8 @@ from pydantic import AnyHttpUrl, Field, TypeAdapter, ValidationError, field_vali
 from workbook.core.schemas import Entity, Name, Schema
 from workbook.infrastructure.llm.catalog import KINDS
 
-KindName = Literal["ollama", "openai", "gemini", "openai_compatible"]
-ModelType = Literal["chat", "embedding", "rerank"]
+KindName = Literal["ollama", "openai", "gemini", "openai_compatible", "ocr_server"]
+ModelType = Literal["chat", "embedding", "rerank", "ocr"]
 
 
 _HTTP_URL = TypeAdapter(AnyHttpUrl)

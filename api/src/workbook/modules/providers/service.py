@@ -13,6 +13,7 @@ from workbook.core.errors import Conflict, NotFound, UpstreamError, ValidationFa
 from workbook.core.security import decrypt_secret, encrypt_secret
 from workbook.infrastructure.llm.base import LLMClient, ProviderError, PullProgress
 from workbook.infrastructure.llm.catalog import KINDS, make_client, make_model_manager
+from workbook.infrastructure.ocr import OcrEngine, make_ocr_engine
 from workbook.modules.audit.service import SYSTEM, Actor, AuditService
 from workbook.modules.providers.models import AIModel, Provider
 from workbook.modules.providers.schemas import ModelOut, ProviderOut
@@ -46,6 +47,18 @@ class ResolvedModel:
 
 def resolve(model: AIModel) -> ResolvedModel:
     return ResolvedModel(client_for(model.provider), model.name, model.label)
+
+
+@dataclass
+class ResolvedOcr:
+    engine: OcrEngine
+    name: str
+
+
+def resolve_ocr(model: AIModel) -> ResolvedOcr:
+    provider = model.provider
+    engine = make_ocr_engine(provider.kind, provider.base_url, decrypt_secret(provider.api_key_encrypted))
+    return ResolvedOcr(engine, model.name)
 
 
 class ProviderService:
@@ -210,6 +223,8 @@ class ProviderService:
         exist_ok: bool = False,
     ) -> ModelOut:
         provider = await self.get(provider_id)
+        if (provider.kind == "ocr_server") != (model_type == "ocr"):
+            raise ValidationFailed("OCR models are added to an OCR server, and an OCR server only has OCR models")
         name = name.strip()
         existing = await self.session.scalar(
             select(AIModel).where(AIModel.provider_id == provider.id, AIModel.name == name, AIModel.type == model_type)
@@ -270,6 +285,13 @@ class ProviderService:
         )
         if used:
             raise Conflict("This model is used by a knowledge base. Delete or re-create that knowledge base first.")
+        from workbook.modules.documents.models import DocModel, DocProject
+
+        for column in (DocProject.reading_model_id, DocModel.reading_model_id):
+            if await self.session.scalar(select(column).where(column.in_(model_ids)).limit(1)):
+                raise Conflict(
+                    "This model reads documents for a document project. Change or delete that project first."
+                )
 
     @staticmethod
     def _out(provider: Provider, model_count: int) -> ProviderOut:

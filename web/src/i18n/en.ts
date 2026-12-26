@@ -1,3 +1,5 @@
+import { documentsEn } from './documents.en'
+
 export const en = {
   app: {
     name: 'Workbook AI Orchestrator',
@@ -48,6 +50,7 @@ export const en = {
     agents: 'Agents',
     knowledge: 'Knowledge',
     models: 'Models',
+    documents: 'OCR',
     settings: 'Settings',
     openMenu: 'Open navigation',
     closeMenu: 'Close navigation',
@@ -63,6 +66,8 @@ export const en = {
     pages: 'Pages',
     agents: 'Agents',
     knowledge: 'Knowledge bases',
+    documents: 'OCR projects',
+    newDocuments: 'New OCR project',
     actions: 'Actions',
     newAgent: 'Create agent',
     newKnowledge: 'Create knowledge base',
@@ -386,7 +391,7 @@ export const en = {
   },
   models: {
     title: 'Models',
-    subtitle: 'Connect model providers and register the chat and embedding models your agents use.',
+    subtitle: 'Connect model providers and register the models your agents and document projects use.',
     addProvider: 'Add provider',
     editProvider: 'Edit provider',
     providerKind: 'Provider type',
@@ -395,12 +400,14 @@ export const en = {
       openai: 'OpenAI',
       gemini: 'Google Gemini',
       openai_compatible: 'OpenAI-compatible',
+      ocr_server: 'OCR server',
     },
     kindDesc: {
       ollama: 'Run open models on your own hardware.',
       openai: 'GPT models from the OpenAI API.',
       gemini: 'Gemini models through Google AI Studio.',
       openai_compatible: 'Any server exposing the OpenAI API (vLLM, LM Studio, …).',
+      ocr_server: 'Reads text from scanned pages for document projects.',
     },
     baseUrl: 'Base URL',
     apiKey: 'API key',
@@ -430,6 +437,7 @@ export const en = {
       chat: 'Chat',
       embedding: 'Embedding',
       rerank: 'Rerank',
+      ocr: 'OCR',
     },
     noModels: 'No models registered for this provider yet.',
     providerAdded: 'Provider added',
@@ -534,6 +542,7 @@ export const en = {
     hideDetails: 'Hide details',
     noMatches: 'No events on this page match the filter.',
   },
+  documents: documentsEn,
   notFound: {
     title: 'Page not found',
     desc: 'The page you are looking for does not exist or was moved.',

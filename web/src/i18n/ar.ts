@@ -1,4 +1,5 @@
 import type { Dict } from './en'
+import { documentsAr } from './documents.ar'
 
 export const ar: Dict = {
   app: {
@@ -50,6 +51,7 @@ export const ar: Dict = {
     agents: 'الوكلاء',
     knowledge: 'المعرفة',
     models: 'النماذج',
+    documents: 'OCR',
     settings: 'الإعدادات',
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',
@@ -65,6 +67,8 @@ export const ar: Dict = {
     pages: 'الصفحات',
     agents: 'الوكلاء',
     knowledge: 'قواعد المعرفة',
+    documents: 'مشاريع OCR',
+    newDocuments: 'إنشاء مشروع OCR',
     actions: 'إجراءات',
     newAgent: 'إنشاء وكيل',
     newKnowledge: 'إنشاء قاعدة معرفة',
@@ -388,7 +392,7 @@ export const ar: Dict = {
   },
   models: {
     title: 'النماذج',
-    subtitle: 'اربط مزوّدي النماذج وسجّل نماذج المحادثة والتضمين التي يستخدمها وكلاؤك.',
+    subtitle: 'اربط مزوّدي النماذج وسجّل النماذج التي يستخدمها وكلاؤك ومشاريع المستندات.',
     addProvider: 'إضافة مزوّد',
     editProvider: 'تعديل المزوّد',
     providerKind: 'نوع المزوّد',
@@ -397,12 +401,14 @@ export const ar: Dict = {
       openai: 'OpenAI',
       gemini: 'Google Gemini',
       openai_compatible: 'متوافق مع OpenAI',
+      ocr_server: 'خادم OCR',
     },
     kindDesc: {
       ollama: 'شغّل نماذج مفتوحة على أجهزتك الخاصة.',
       openai: 'نماذج GPT عبر واجهة OpenAI.',
       gemini: 'نماذج Gemini عبر Google AI Studio.',
       openai_compatible: 'أي خادم يوفّر واجهة OpenAI (vLLM وLM Studio وغيرها).',
+      ocr_server: 'يقرأ النص من الصفحات الممسوحة ضوئيًا لمشاريع المستندات.',
     },
     baseUrl: 'العنوان الأساسي',
     apiKey: 'مفتاح API',
@@ -432,6 +438,7 @@ export const ar: Dict = {
       chat: 'محادثة',
       embedding: 'تضمين',
       rerank: 'إعادة ترتيب',
+      ocr: 'OCR',
     },
     noModels: 'لم تُسجَّل نماذج لهذا المزوّد بعد.',
     providerAdded: 'تمت إضافة المزوّد',
@@ -536,6 +543,7 @@ export const ar: Dict = {
     hideDetails: 'إخفاء التفاصيل',
     noMatches: 'لا توجد أحداث في هذه الصفحة تطابق التصفية.',
   },
+  documents: documentsAr,
   notFound: {
     title: 'الصفحة غير موجودة',
     desc: 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها.',

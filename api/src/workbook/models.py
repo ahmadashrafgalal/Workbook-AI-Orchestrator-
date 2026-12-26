@@ -6,6 +6,17 @@ from workbook.modules.agents.models import Agent, agent_knowledge
 from workbook.modules.apikeys.models import ApiKey
 from workbook.modules.audit.models import AuditEvent
 from workbook.modules.chat.models import Conversation, Message
+from workbook.modules.documents.models import (
+    DocApiKey,
+    DocField,
+    DocFile,
+    DocLabel,
+    DocModel,
+    DocProject,
+    DocRead,
+    DocRun,
+    DocType,
+)
 from workbook.modules.identity.models import AuthSession, User
 from workbook.modules.knowledge.models import Chunk, Document, KnowledgeBase
 from workbook.modules.providers.models import AIModel, Provider
@@ -19,6 +30,15 @@ __all__ = [
     "Base",
     "Chunk",
     "Conversation",
+    "DocApiKey",
+    "DocField",
+    "DocFile",
+    "DocLabel",
+    "DocModel",
+    "DocProject",
+    "DocRead",
+    "DocRun",
+    "DocType",
     "Document",
     "Job",
     "KnowledgeBase",

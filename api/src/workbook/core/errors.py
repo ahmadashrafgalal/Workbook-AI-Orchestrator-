@@ -38,6 +38,15 @@ class ValidationFailed(AppError):
     code = "validation_error"
 
 
+class ReadingModelMissing(Conflict):
+    """The document project has no OCR model to read text with."""
+
+    code = "no_reading_model"
+
+    def __init__(self) -> None:
+        super().__init__("No reading model is linked to this project yet. Link one in the project's settings.")
+
+
 class Unauthorized(AppError):
     status = HTTPStatus.UNAUTHORIZED
     code = "unauthorized"

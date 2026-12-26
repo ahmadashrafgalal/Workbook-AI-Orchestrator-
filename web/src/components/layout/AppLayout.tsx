@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Fragment, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   BookOpen,
@@ -13,6 +13,7 @@ import {
   Menu,
   Monitor,
   Moon,
+  ScanText,
   ScrollText,
   Search,
   Settings,
@@ -29,7 +30,13 @@ import { PageLoader } from "../ui/Spinner";
 import { CommandPalette, isMac } from "./CommandPalette";
 import { CrumbProvider, useCurrentCrumb } from "./crumbs";
 
-type NavItem = { to: string; label: string; icon: typeof Bot; end?: boolean };
+type NavItem = {
+  to: string;
+  label: string;
+  icon: typeof Bot;
+  end?: boolean;
+  children?: Array<{ to: string; label: string }>;
+};
 
 function useNavGroups() {
   const { t } = useI18n();
@@ -47,6 +54,21 @@ function useNavGroups() {
         { to: "/agents", label: t.nav.agents, icon: Bot },
         { to: "/knowledge", label: t.nav.knowledge, icon: Library },
         { to: "/models", label: t.nav.models, icon: BrainCircuit },
+        ...(can("documents:manage")
+          ? [
+              {
+                to: "/documents",
+                label: t.nav.documents,
+                icon: ScanText,
+                children: (["classification", "extraction"] as const).map(
+                  (kind) => ({
+                    to: `/documents?kind=${kind}`,
+                    label: t.documents.kinds[kind],
+                  }),
+                ),
+              },
+            ]
+          : []),
       ],
     },
     {
@@ -71,6 +93,7 @@ function SidebarContent({
 }) {
   const { t } = useI18n();
   const groups = useNavGroups();
+  const { pathname, search } = useLocation();
 
   return (
     <div className="flex h-full flex-col">
@@ -105,36 +128,56 @@ function SidebarContent({
               </p>
             )}
             <div className="space-y-px">
-              {group.items.map(({ to, label, icon: Icon, end }) => (
-                <NavLink
-                  key={to}
-                  to={to}
-                  end={end}
-                  onClick={onNavigate}
-                  className={({ isActive }) =>
-                    cn(
-                      "group flex h-8 items-center gap-2.5 rounded-[7px] px-2.5 text-[13.5px] font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-(--wb-ring)",
-                      isActive
-                        ? "bg-surface text-fg shadow-[0_1px_2px_rgb(0_0_0/0.05),0_0_0_1px_var(--wb-line)] dark:bg-surface-2"
-                        : "text-fg-2/85 hover:bg-surface-3/60 hover:text-fg",
-                    )
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <Icon
+              {group.items.map(({ to, label, icon: Icon, end, children }) => (
+                <Fragment key={to}>
+                  <NavLink
+                    to={to}
+                    end={end}
+                    onClick={onNavigate}
+                    className={({ isActive }) =>
+                      cn(
+                        "group flex h-8 items-center gap-2.5 rounded-[7px] px-2.5 text-[13.5px] font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-(--wb-ring)",
+                        isActive
+                          ? "bg-surface text-fg shadow-[0_1px_2px_rgb(0_0_0/0.05),0_0_0_1px_var(--wb-line)] dark:bg-surface-2"
+                          : "text-fg-2/85 hover:bg-surface-3/60 hover:text-fg",
+                      )
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        <Icon
+                          className={cn(
+                            "size-4 shrink-0",
+                            isActive
+                              ? "text-brand-500 dark:text-accent-fg"
+                              : "text-muted group-hover:text-fg-2",
+                          )}
+                          strokeWidth={isActive ? 2.1 : 1.8}
+                        />
+                        {label}
+                      </>
+                    )}
+                  </NavLink>
+                  {children?.map((child) => {
+                    const current = pathname + search === child.to;
+                    return (
+                      <Link
+                        key={child.to}
+                        to={child.to}
+                        onClick={onNavigate}
+                        aria-current={current ? "page" : undefined}
                         className={cn(
-                          "size-4 shrink-0",
-                          isActive
-                            ? "text-brand-500 dark:text-accent-fg"
-                            : "text-muted group-hover:text-fg-2",
+                          "flex h-7 items-center rounded-[7px] ps-9 pe-2.5 text-[13px] transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-(--wb-ring)",
+                          current
+                            ? "font-medium text-fg"
+                            : "text-muted hover:bg-surface-3/60 hover:text-fg",
                         )}
-                        strokeWidth={isActive ? 2.1 : 1.8}
-                      />
-                      {label}
-                    </>
-                  )}
-                </NavLink>
+                      >
+                        {child.label}
+                      </Link>
+                    );
+                  })}
+                </Fragment>
               ))}
             </div>
           </div>

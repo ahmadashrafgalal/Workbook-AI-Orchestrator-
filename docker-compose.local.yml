@@ -1,0 +1,8 @@
+# Local-run override: publishes only the database (Postgres 16 + pgvector) on 127.0.0.1:5433
+# so the API and worker can run on the host from api/.venv (see scripts/run-local.ps1).
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d db
+# Port 5433, not 5432, so it never clashes with a Postgres installed on the host.
+services:
+  db:
+    ports:
+      - "127.0.0.1:5433:5432"

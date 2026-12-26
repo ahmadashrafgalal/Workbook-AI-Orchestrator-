@@ -18,6 +18,10 @@ const AgentPage = lazy(() => import('./pages/agent/AgentPage').then((m) => ({ de
 const KnowledgeDetailPage = lazy(() =>
   import('./pages/KnowledgeDetailPage').then((m) => ({ default: m.KnowledgeDetailPage })),
 )
+const DocumentsPage = lazy(() => import('./pages/documents/DocumentsPage').then((m) => ({ default: m.DocumentsPage })))
+const DocumentProjectPage = lazy(() =>
+  import('./pages/documents/ProjectPage').then((m) => ({ default: m.ProjectPage })),
+)
 const ModelsPage = lazy(() => import('./pages/ModelsPage').then((m) => ({ default: m.ModelsPage })))
 const AuditPage = lazy(() => import('./pages/AuditPage').then((m) => ({ default: m.AuditPage })))
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })))
@@ -85,6 +89,8 @@ function AppRoutes() {
         <Route path="agents/:id" element={<AgentPage />} />
         <Route path="knowledge" element={<KnowledgeListPage />} />
         <Route path="knowledge/:id" element={<KnowledgeDetailPage />} />
+        <Route path="documents" element={<DocumentsPage />} />
+        <Route path="documents/:id" element={<DocumentProjectPage />} />
         <Route path="models" element={<ModelsPage />} />
         <Route path="audit" element={<AuditPage />} />
         <Route path="settings" element={<SettingsPage />} />

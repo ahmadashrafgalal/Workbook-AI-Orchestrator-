@@ -48,6 +48,13 @@ class Settings(BaseSettings):
     storage_dir: str = "/data/uploads"
     max_upload_mb: int = 50
 
+    # --- document intelligence ---
+    document_max_pages: int = 50  # per file
+    document_max_megapixels: int = 60  # per page image; guards against decompression bombs
+    ocr_timeout_seconds: float = 300  # per page; local reading models on a CPU are slow
+    document_result_ttl_hours: int = 24  # analysed files and results are deleted after this
+    document_review_ttl_days: int = 30  # ... except results still waiting for a person
+
     # --- bundled local models (registered on first start) ---
     ollama_base_url: str | None = "http://ollama:11434/v1"
     local_chat_model: str | None = "qwen2.5:1.5b"
@@ -58,6 +65,12 @@ class Settings(BaseSettings):
     worker_poll_seconds: float = 1.5
     job_max_attempts: int = 3
     embed_batch_size: int = 16
+
+    @field_validator("redis_url", "ollama_base_url")
+    @classmethod
+    def _blank_is_off(cls, value: str | None) -> str | None:
+        """Blank switches the service off. Windows cannot hold an empty variable, so a space counts too."""
+        return (value or "").strip() or None
 
     @field_validator("secret_key", "encryption_key")
     @classmethod

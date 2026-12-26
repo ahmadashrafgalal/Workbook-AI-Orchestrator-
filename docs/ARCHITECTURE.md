@@ -19,6 +19,8 @@ api/
 │   │   └── logging.py       JSON logs with request id
 │   ├── infrastructure/    Adapters to the outside world, behind small interfaces
 │   │   ├── llm/             LLMClient protocol, OpenAI-compatible client, Ollama model manager
+│   │   ├── ocr/             OcrEngine protocol, HTTP client for a linked OCR server
+│   │   ├── pages.py         PDF/image pages: safe inspection, rendering, ink measurement
 │   │   ├── storage/         BlobStorage protocol, local disk implementation
 │   │   ├── extractors/      PDF/DOCX/CSV/JSON/HTML/text → text, with content sniffing
 │   │   ├── chunking.py      Recursive splitter (Arabic-aware)
@@ -30,6 +32,7 @@ api/
 │   │   ├── audit/           append-only audit trail
 │   │   ├── providers/       model providers + models (DB-configured, hot-swappable)
 │   │   ├── knowledge/       knowledge bases, documents, sections/chunks, ingestion, hybrid retrieval
+│   │   ├── documents/       classification and extraction projects, training, review, /v1/documents (see DOCUMENTS.md)
 │   │   ├── agents/          agent definitions
 │   │   ├── apikeys/         agent-scoped API keys
 │   │   ├── chat/            conversations, RAG prompting, streaming, usage, stats
@@ -76,6 +79,7 @@ Rules:
 | Authorization | Roles `admin / editor / viewer` → fine-grained permissions checked on every route |
 | API keys | Agent-scoped, shown once, stored as HMAC-SHA256 keyed hash, optional expiry, revocable |
 | Provider secrets | Fernet-encrypted at rest with a separate `ENCRYPTION_KEY`; never returned by the API |
+| Document files | Editors and admins only, page images `no-store`, no document text in logs, analysed files deleted automatically; pages go only to the configured OCR server |
 | Abuse | Rate limits on login (per IP+email), console (per user), public API (per key) |
 | Uploads | Size limit, extension allow-list **and** content sniffing, SHA-256 de-duplication, storage keys generated server-side (no path traversal) |
 | Prompt injection | Retrieved passages are delimited and marked as data; caller system prompts on `/v1` are ignored in favour of the agent's instructions |

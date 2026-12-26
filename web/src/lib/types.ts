@@ -10,6 +10,7 @@ export type Permission =
   | 'providers:view'
   | 'knowledge:manage'
   | 'knowledge:view'
+  | 'documents:manage'
   | 'agents:manage'
   | 'agents:use'
   | 'api_keys:manage'
@@ -28,7 +29,7 @@ export type User = {
 /** The signed-in user, as returned by login/setup/refresh and `GET /api/auth/me`. */
 export type Me = User & { permissions: Permission[] }
 
-export type ProviderKind = 'ollama' | 'openai' | 'gemini' | 'openai_compatible'
+export type ProviderKind = 'ollama' | 'openai' | 'gemini' | 'openai_compatible' | 'ocr_server'
 export type Provider = {
   id: string
   name: string
@@ -39,7 +40,7 @@ export type Provider = {
   created_at: string
 }
 
-export type ModelType = 'chat' | 'embedding' | 'rerank'
+export type ModelType = 'chat' | 'embedding' | 'rerank' | 'ocr'
 export type Model = {
   id: string
   provider_id: string

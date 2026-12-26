@@ -12,6 +12,7 @@ import {
   Plug,
   PlugZap,
   Plus,
+  ScanText,
   Sparkles,
   Trash2,
   ListOrdered,
@@ -36,13 +37,14 @@ import { Segmented } from '../components/ui/Tabs'
 import { useToast } from '../components/ui/Toast'
 import { PullModelModal, PullProgress, pullPercent, usePulls, type PullState } from '../components/models/ModelPull'
 
-const KINDS: ProviderKind[] = ['ollama', 'openai', 'gemini', 'openai_compatible']
+const KINDS: ProviderKind[] = ['ollama', 'openai', 'gemini', 'openai_compatible', 'ocr_server']
 
 const DEFAULT_BASE_URL: Record<ProviderKind, string> = {
   ollama: 'http://ollama:11434/v1',
   openai: 'https://api.openai.com/v1',
   gemini: 'https://generativelanguage.googleapis.com/v1beta/openai',
   openai_compatible: '',
+  ocr_server: '',
 }
 
 const DEFAULT_NAME: Record<ProviderKind, string> = {
@@ -50,6 +52,7 @@ const DEFAULT_NAME: Record<ProviderKind, string> = {
   openai: 'OpenAI',
   gemini: 'Google Gemini',
   openai_compatible: '',
+  ocr_server: '',
 }
 
 const kindIcon: Record<ProviderKind, typeof Cpu> = {
@@ -57,6 +60,7 @@ const kindIcon: Record<ProviderKind, typeof Cpu> = {
   openai: Sparkles,
   gemini: Gem,
   openai_compatible: Plug,
+  ocr_server: ScanText,
 }
 
 /** Neutral provider glyph: structure comes from the border, not a tinted tile. */
@@ -81,8 +85,7 @@ export function ModelsPage() {
   const canManage = can('providers:manage')
   const toast = useToast()
   const providers = useApi<Provider[]>('/api/providers')
-  const chat = useApi<Model[]>('/api/models?type=chat')
-  const embedding = useApi<Model[]>('/api/models?type=embedding')
+  const models = useApi<Model[]>('/api/models')
 
   const [providerModal, setProviderModal] = useState<{ mode: 'create' } | { mode: 'edit'; provider: Provider } | null>(null)
   const [addModelFor, setAddModelFor] = useState<Provider | null>(null)
@@ -93,9 +96,8 @@ export function ModelsPage() {
 
   const reloadAll = useCallback(() => {
     void providers.reload()
-    void chat.reload()
-    void embedding.reload()
-  }, [providers.reload, chat.reload, embedding.reload])
+    void models.reload()
+  }, [providers.reload, models.reload])
 
   const { pulls, start: startPull, cancel: cancelPull, clear: clearPull } = usePulls(reloadAll)
 
@@ -107,14 +109,14 @@ export function ModelsPage() {
 
   const modelsByProvider = useMemo(() => {
     const map = new Map<string, Model[]>()
-    for (const m of [...(chat.data ?? []), ...(embedding.data ?? [])]) {
+    for (const m of models.data ?? []) {
       const list = map.get(m.provider_id) ?? []
       list.push(m)
       map.set(m.provider_id, list)
     }
     for (const list of map.values()) list.sort((a, b) => a.type.localeCompare(b.type) || a.label.localeCompare(b.label))
     return map
-  }, [chat.data, embedding.data])
+  }, [models.data])
 
   const deleteProvider = async () => {
     if (!providerToDelete) return
@@ -214,7 +216,7 @@ export function ModelsPage() {
               key={p.id}
               provider={p}
               models={modelsByProvider.get(p.id) ?? []}
-              modelsLoading={(chat.loading && !chat.data) || (embedding.loading && !embedding.data)}
+              modelsLoading={models.loading && !models.data}
               canManage={canManage}
               onEdit={() => setProviderModal({ mode: 'edit', provider: p })}
               onDelete={() => setProviderToDelete(p)}
@@ -331,7 +333,7 @@ function ProviderCard({
               {p.name}
             </h2>
             <Badge>{t.models.kinds[p.kind]}</Badge>
-            {p.kind !== 'ollama' && (
+            {p.kind !== 'ollama' && (p.has_api_key || p.kind !== 'ocr_server') && (
               <Badge tone={p.has_api_key ? 'neutral' : 'warning'} icon={<KeyRound />}>
                 {p.has_api_key ? t.models.apiKeySet : t.models.apiKeyMissing}
               </Badge>
@@ -460,7 +462,7 @@ function ProviderCard({
                       </span>
                     </td>
                     <td className="whitespace-nowrap">
-                      <Badge icon={m.type === 'chat' ? <MessageSquare /> : m.type === 'rerank' ? <ListOrdered /> : <Layers />}>{t.models.types[m.type]}</Badge>
+                      <Badge icon={m.type === 'chat' ? <MessageSquare /> : m.type === 'rerank' ? <ListOrdered /> : m.type === 'ocr' ? <ScanText /> : <Layers />}>{t.models.types[m.type]}</Badge>
                     </td>
                     <td className="pe-3 whitespace-nowrap">
                       {canManage && (
@@ -544,7 +546,7 @@ function ProviderModal({
   const needsKey = kind === 'openai' || kind === 'gemini'
   const canSubmit =
     name.trim() &&
-    (kind !== 'openai_compatible' || baseUrl.trim()) &&
+    ((kind !== 'openai_compatible' && kind !== 'ocr_server') || baseUrl.trim()) &&
     (!needsKey || editing !== null || apiKey.trim())
 
   const submit = async () => {
@@ -635,7 +637,10 @@ function ProviderModal({
             id={id}
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
-            placeholder={DEFAULT_BASE_URL[kind] || 'https://my-llm-server.example.com/v1'}
+            placeholder={
+              DEFAULT_BASE_URL[kind] ||
+              (kind === 'ocr_server' ? 'http://my-ocr-server:9000' : 'https://my-llm-server.example.com/v1')
+            }
             className="wb-code font-mono text-[13px]"
             spellCheck={false}
           />
@@ -645,7 +650,7 @@ function ProviderModal({
       {kind !== 'ollama' && (
         <Field
           label={t.models.apiKey}
-          optional={kind === 'openai_compatible' ? t.common.optional : undefined}
+          optional={kind === 'openai_compatible' || kind === 'ocr_server' ? t.common.optional : undefined}
           hint={editing ? t.models.apiKeyKeep : undefined}
         >
           {(id) => (
@@ -692,8 +697,9 @@ function AddModelModal({
     if (provider) {
       setName('')
       setLabel('')
-      setType('chat')
-      setTypeTouched(false)
+      // An OCR server only has reading models.
+      setType(provider.kind === 'ocr_server' ? 'ocr' : 'chat')
+      setTypeTouched(provider.kind === 'ocr_server')
       setBusy(false)
     }
   }, [provider])
@@ -776,6 +782,7 @@ function AddModelModal({
         )}
       </Field>
 
+      {provider?.kind !== 'ocr_server' && (
       <div className="space-y-1.5">
         <div className="text-[12.5px] font-medium text-fg-2">{t.models.type}</div>
         <Segmented<ModelType>
@@ -791,6 +798,7 @@ function AddModelModal({
           ]}
         />
       </div>
+      )}
     </Modal>
   )
 }

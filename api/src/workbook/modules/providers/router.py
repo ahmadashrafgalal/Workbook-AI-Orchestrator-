@@ -1,6 +1,6 @@
 import uuid
 from collections.abc import AsyncIterator
-from typing import Annotated, Literal
+from typing import Annotated
 
 from fastapi import APIRouter, Query, Response, status
 from fastapi.responses import StreamingResponse
@@ -13,6 +13,7 @@ from workbook.modules.providers.schemas import (
     ModelIn,
     ModelOut,
     ModelPatch,
+    ModelType,
     ProviderIn,
     ProviderKindOut,
     ProviderOut,
@@ -107,9 +108,7 @@ async def delete_local_model(
 
 
 @router.get("/models")
-async def list_models(
-    _: ViewProviders, session: DbSession, type: Literal["chat", "embedding", "rerank"] | None = None
-) -> list[ModelOut]:
+async def list_models(_: ViewProviders, session: DbSession, type: ModelType | None = None) -> list[ModelOut]:
     return await ProviderService(session).list_models(type)
 
 

@@ -10,6 +10,7 @@ Azure AI Foundry Agents, and runs entirely on your own servers with Docker Compo
 | 🧠 **Models** | Local models through Ollama (Qwen, Llama, …) or cloud providers (OpenAI, Google Gemini, any OpenAI-compatible server). Add, download and remove models from the UI while the platform is running. |
 | 📚 **Knowledge** | Upload PDF, Word, Markdown, text, CSV, JSON and HTML. Files are extracted, chunked, embedded and indexed in PostgreSQL + pgvector (HNSW) with hybrid semantic + keyword search. |
 | 🤖 **Agents** | Instructions + model + knowledge bases. Test them in a streaming playground that cites its sources. |
+| 🧾 **OCR** | Recognise a paper form's type, reject the wrong ones and read its fields, with your own labelled samples. Needs an OCR model you link yourself. |
 | 🔌 **API** | Every agent gets its own API keys and an **OpenAI-compatible endpoint**, so any OpenAI SDK or tool works against it. |
 | 🔐 **Teams** | Users with `viewer` / `editor` / `admin` roles, audit log, rate limiting, encrypted provider keys. |
 | 🌍 **Bilingual UI** | English and Arabic (RTL), light and dark themes. |
@@ -285,6 +286,7 @@ More in **[docs/GETTING_STARTED.md](docs/GETTING_STARTED.md)**.
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Backend layering, adding a feature, security model, scaling, operations |
 | [docs/API.md](docs/API.md) | Console API (`/api`) and public agent API (`/v1`) contract |
 | [docs/RETRIEVAL.md](docs/RETRIEVAL.md) | How files become searchable knowledge (RAG design) |
+| [docs/DOCUMENTS.md](docs/DOCUMENTS.md) | Document classification and extraction: workflow, linking an OCR model, API, privacy |
 | [docs/DESIGN.md](docs/DESIGN.md) | UI design system: tokens, components, layout |
 | [docs/tutorial/Workbook-Tutorial-AR.pdf](docs/tutorial/Workbook-Tutorial-AR.pdf) | Illustrated end-user guide (Arabic) |
 | [eval/retrieval/README.md](eval/retrieval/README.md) | Retrieval evaluation corpus and how to run it |

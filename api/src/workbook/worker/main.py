@@ -19,6 +19,8 @@ from workbook.core.db import dispose_engine, session_factory
 from workbook.core.logging import configure_logging
 from workbook.infrastructure import queue
 from workbook.infrastructure.llm.http import close_http_client
+from workbook.modules.documents import analysis, training
+from workbook.modules.documents.service import READ_JOB
 from workbook.modules.knowledge import ingestion
 from workbook.modules.knowledge.service import INGEST_JOB
 
@@ -29,7 +31,13 @@ FailureHook = Callable[[dict, str], Awaitable[None]]
 
 HANDLERS: dict[str, tuple[Handler, FailureHook | None]] = {
     INGEST_JOB: (ingestion.ingest_document, ingestion.on_final_failure),
+    READ_JOB: (training.read_file_job, None),
+    training.TRAIN_JOB: (training.train_job, training.on_train_failure),
+    analysis.ANALYZE_JOB: (analysis.analyze_job, analysis.on_analyze_failure),
 }
+
+
+HOUSEKEEPING_SECONDS = 600
 
 
 async def run_one(worker_id: str) -> bool:
@@ -70,6 +78,18 @@ async def loop(worker_id: str, stop: asyncio.Event) -> None:
                 await asyncio.wait_for(stop.wait(), timeout=poll)
 
 
+async def housekeeping(stop: asyncio.Event) -> None:
+    """Delete analysed documents after their retention period."""
+    while not stop.is_set():
+        try:
+            if deleted := await analysis.delete_expired():
+                log.info("Deleted expired document results", extra={"count": deleted})
+        except Exception:
+            log.exception("Housekeeping error")
+        with contextlib.suppress(TimeoutError):
+            await asyncio.wait_for(stop.wait(), timeout=HOUSEKEEPING_SECONDS)
+
+
 async def main() -> None:
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_json)
@@ -80,7 +100,9 @@ async def main() -> None:
             running.add_signal_handler(sig, stop.set)
     base_id = f"{socket.gethostname()}:{os.getpid()}"
     log.info("Worker started", extra={"concurrency": settings.worker_concurrency})
-    await asyncio.gather(*(loop(f"{base_id}:{i}", stop) for i in range(settings.worker_concurrency)))
+    await asyncio.gather(
+        housekeeping(stop), *(loop(f"{base_id}:{i}", stop) for i in range(settings.worker_concurrency))
+    )
     await close_http_client()
     await dispose_engine()
     log.info("Worker stopped")

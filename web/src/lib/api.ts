@@ -196,9 +196,18 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
   return (text ? JSON.parse(text) : undefined) as T
 }
 
+async function requestBlob(path: string, signal?: AbortSignal): Promise<Blob> {
+  const res = await authedFetch(path, { signal })
+  if (!res.ok) throw await toApiError(res)
+  return res.blob()
+}
+
 export const api = {
+  /** Binary content that needs the access token, e.g. page images. */
+  blob: requestBlob,
   get: <T>(path: string, signal?: AbortSignal) => request<T>(path, { signal }),
   post: <T>(path: string, body?: unknown) => request<T>(path, { method: 'POST', body: body ?? {} }),
+  put: <T>(path: string, body: unknown) => request<T>(path, { method: 'PUT', body }),
   patch: <T>(path: string, body: unknown) => request<T>(path, { method: 'PATCH', body }),
   del: (path: string) => request<void>(path, { method: 'DELETE' }),
   upload: <T>(path: string, form: FormData) => request<T>(path, { method: 'POST', body: form }),

@@ -21,7 +21,7 @@ class Provider(IdMixin, TimestampMixin, Base):
 
 
 class AIModel(IdMixin, TimestampMixin, Base):
-    """A model made available to Workbook (a chat or an embedding model at a provider)."""
+    """A model made available to Workbook (a chat, embedding, rerank or OCR model at a provider)."""
 
     __tablename__ = "ai_models"
     __table_args__ = (UniqueConstraint("provider_id", "name", "type"),)
@@ -31,6 +31,6 @@ class AIModel(IdMixin, TimestampMixin, Base):
     )
     name: Mapped[str] = mapped_column(String(200))
     label: Mapped[str] = mapped_column(String(200))
-    type: Mapped[str] = mapped_column(String(20))  # chat | embedding | rerank
+    type: Mapped[str] = mapped_column(String(20))  # chat | embedding | rerank | ocr
 
     provider: Mapped[Provider] = relationship(back_populates="models", lazy="joined")

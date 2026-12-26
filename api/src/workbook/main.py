@@ -20,6 +20,8 @@ from workbook.modules.apikeys.router import router as apikeys_router
 from workbook.modules.audit.router import router as audit_router
 from workbook.modules.chat.router import router as chat_router
 from workbook.modules.chat.stats import router as stats_router
+from workbook.modules.documents.public_router import router as public_documents_router
+from workbook.modules.documents.router import router as documents_router
 from workbook.modules.identity.router import router as identity_router
 from workbook.modules.knowledge.router import router as knowledge_router
 from workbook.modules.providers.router import router as providers_router
@@ -37,6 +39,8 @@ ROUTERS = (
     chat_router,
     stats_router,
     audit_router,
+    documents_router,
+    public_documents_router,
     public_router,
 )
 
