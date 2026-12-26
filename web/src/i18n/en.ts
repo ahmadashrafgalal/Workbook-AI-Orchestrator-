@@ -1,7 +1,7 @@
 export const en = {
   app: {
     name: 'Workbook AI Orchestrator',
-    short: 'Workbook',
+    short: 'AI Orchestrator',
     tagline: 'Build grounded AI agents for your team.',
   },
   common: {
@@ -94,7 +94,7 @@ export const en = {
     viewer: 'Browses the workspace and chats with agents in the playground.',
   },
   auth: {
-    loginTitle: 'Sign in to Workbook',
+    loginTitle: 'Sign in to your workspace',
     loginSubtitle: 'Welcome back. Enter your credentials to continue.',
     email: 'Email',
     password: 'Password',
@@ -112,7 +112,7 @@ export const en = {
     sidePoint1: 'Connect local or cloud models in minutes',
     sidePoint2: 'Upload documents and ground answers with citations',
     sidePoint3: 'Ship agents through an OpenAI-compatible API',
-    serverUnreachable: 'Cannot reach the Workbook server.',
+    serverUnreachable: 'Cannot reach the AI Orchestrator server.',
     notices: {
       sessionExpired: 'Your session has ended. Please sign in again.',
       passwordChanged: 'Your password was changed and you were signed out everywhere. Sign in with your new password.',
@@ -380,6 +380,7 @@ export const en = {
     noResults: 'No matching chunks found.',
     score: 'Score',
     mode: 'Search mode',
+    modes: { hybrid: 'Hybrid', semantic: 'Semantic', keyword: 'Keyword' },
     matchedBy: 'How this passage was found',
     sources: { semantic: 'Meaning', keyword: 'Keywords', reference: 'Article no.', amendment: 'Amendment' },
   },
@@ -502,7 +503,7 @@ export const en = {
     changePassword: 'Change password',
     changePasswordNote: 'After the change you will be signed out on every device, including this one.',
     about: 'About',
-    aboutDesc: 'Workbook AI Orchestrator is an internal platform for building AI agents grounded in your own knowledge.',
+    aboutDesc: 'A self-hosted platform for building AI agents grounded in your own knowledge.',
     version: 'Version {v}',
     versionLabel: 'Version',
     languageHint: 'Interface language on this device.',

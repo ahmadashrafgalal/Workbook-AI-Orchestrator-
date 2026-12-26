@@ -78,9 +78,9 @@ function SidebarContent({
         <NavLink
           to="/"
           onClick={onNavigate}
-          className="rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-(--wb-ring)"
+          className="flex rounded-[8px] outline-none focus-visible:ring-[3px] focus-visible:ring-(--wb-ring)"
         >
-          <Logo className="h-[22px]" />
+          <Logo />
         </NavLink>
       </div>
 

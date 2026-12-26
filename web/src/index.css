@@ -25,6 +25,9 @@
   --wb-shadow-lg: 0 0 0 1px rgb(12 12 16 / 0.06), 0 12px 32px -8px rgb(12 12 16 / 0.16),
     0 4px 8px -4px rgb(12 12 16 / 0.06);
   --wb-code-bg: #0e0e12;
+  /* AI Orchestrator product violet. Lives in the app icon (components/ui/Logo.tsx,
+     public/brand/*.svg); UI accents stay Workbook blue. */
+  --wb-brand: #6d4aff;
 }
 
 .dark {

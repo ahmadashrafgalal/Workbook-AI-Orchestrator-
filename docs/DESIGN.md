@@ -50,3 +50,14 @@ Section labels: `text-[12px] font-medium text-muted` (no uppercase tracking).
 - `⌘K` / `Ctrl K` opens the command palette (pages, agents, knowledge bases, actions).
 - Page = `PageHeader` (title, one-line description, actions on the end) then sections with `space-y-6`.
 - Max content width 1180px.
+
+## Brand (`src/components/ui/Logo.tsx`)
+
+- Product: **Workbook AI Orchestrator**, shown as the app icon (violet tile `#6D4AFF`, five connected
+  nodes drawn as the Workbook "W") plus the name "AI Orchestrator", with the `workbook` wordmark above it
+  as the family endorsement.
+- `<Logo />` — sidebar / app chrome (28px icon, 14px name). `<Logo size="lg" />` — sign-in and setup
+  (40px icon, 18px name). `<LogoMark />` — icon alone: loading screen, About card; `public/favicon.svg`
+  and `public/brand/orchestrator-icon.svg` are the same drawing.
+- Violet stays inside the icon; the name uses `text-fg`. Do not set the product name in colour, put a
+  divider between wordmark and name, or mirror the lockup in RTL. UI accents remain brand blue.

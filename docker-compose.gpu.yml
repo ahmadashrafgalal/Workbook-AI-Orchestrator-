@@ -1,0 +1,16 @@
+# NVIDIA GPU for the bundled Ollama server.
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+# Or make it the default by adding to .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.gpu.yml      (Linux / WSL / macOS)
+#   COMPOSE_FILE=docker-compose.yml;docker-compose.gpu.yml      (Windows PowerShell)
+# Needs: an NVIDIA driver new enough for Ollama (see docs.ollama.com/gpu) and, on Linux,
+# the NVIDIA Container Toolkit. Docker Desktop on Windows (WSL 2) needs only the Windows driver.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

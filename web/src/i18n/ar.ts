@@ -3,7 +3,7 @@ import type { Dict } from './en'
 export const ar: Dict = {
   app: {
     name: 'Workbook AI Orchestrator',
-    short: 'Workbook',
+    short: 'AI Orchestrator',
     tagline: 'ابنِ وكلاء ذكاء اصطناعي يستندون إلى معرفة فريقك.',
   },
   common: {
@@ -96,7 +96,7 @@ export const ar: Dict = {
     viewer: 'يتصفح مساحة العمل ويحادث الوكلاء في ساحة التجربة.',
   },
   auth: {
-    loginTitle: 'تسجيل الدخول إلى Workbook',
+    loginTitle: 'تسجيل الدخول إلى مساحة العمل',
     loginSubtitle: 'مرحبًا بعودتك. أدخل بياناتك للمتابعة.',
     email: 'البريد الإلكتروني',
     password: 'كلمة المرور',
@@ -114,7 +114,7 @@ export const ar: Dict = {
     sidePoint1: 'اربط نماذج محلية أو سحابية خلال دقائق',
     sidePoint2: 'ارفع مستنداتك واحصل على إجابات موثّقة بالمصادر',
     sidePoint3: 'انشر وكلاءك عبر واجهة برمجية متوافقة مع OpenAI',
-    serverUnreachable: 'تعذّر الوصول إلى خادم Workbook.',
+    serverUnreachable: 'تعذّر الوصول إلى خادم AI Orchestrator.',
     notices: {
       sessionExpired: 'انتهت جلستك. يُرجى تسجيل الدخول مرة أخرى.',
       passwordChanged: 'تم تغيير كلمة المرور وتسجيل خروجك من جميع الأجهزة. سجّل الدخول بكلمة المرور الجديدة.',
@@ -382,6 +382,7 @@ export const ar: Dict = {
     noResults: 'لم يتم العثور على مقاطع مطابقة.',
     score: 'الدرجة',
     mode: 'طريقة البحث',
+    modes: { hybrid: 'هجين', semantic: 'بالمعنى', keyword: 'بالكلمات' },
     matchedBy: 'كيف وُجد هذا المقطع',
     sources: { semantic: 'المعنى', keyword: 'الكلمات', reference: 'رقم المادة', amendment: 'تعديل' },
   },
@@ -504,7 +505,7 @@ export const ar: Dict = {
     changePassword: 'تغيير كلمة المرور',
     changePasswordNote: 'بعد التغيير سيتم تسجيل خروجك من جميع الأجهزة، بما فيها هذا الجهاز.',
     about: 'حول المنصة',
-    aboutDesc: 'Workbook AI Orchestrator منصة داخلية لبناء وكلاء ذكاء اصطناعي يستندون إلى معرفتكم الخاصة.',
+    aboutDesc: 'منصة مستضافة ذاتيًا لبناء وكلاء ذكاء اصطناعي يستندون إلى معرفتكم الخاصة.',
     version: 'الإصدار {v}',
     versionLabel: 'الإصدار',
     languageHint: 'لغة الواجهة على هذا الجهاز.',

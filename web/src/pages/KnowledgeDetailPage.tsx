@@ -571,20 +571,24 @@ function RetrievalPanel({ kbId }: { kbId: string }) {
               onChange={(e) => setMode(e.target.value as RetrievalMode)}
               aria-label={t.retrieval.mode}
               title={t.retrieval.mode}
-              className="h-6 rounded-[6px] border border-line bg-surface-2 px-1.5 text-[12px] text-fg outline-none focus:border-brand-500"
+              className="h-6 shrink-0 rounded-[6px] border border-line bg-surface-2 px-1.5 text-[12px] text-fg outline-none focus:border-brand-500"
             >
               {(['hybrid', 'semantic', 'keyword'] as const).map((m) => (
                 <option key={m} value={m}>
-                  {t.agentSetup.modes[m]}
+                  {t.retrieval.modes[m]}
                 </option>
               ))}
             </select>
-            <kbd className="wb-kbd ms-auto max-sm:hidden" aria-hidden="true">
-              ↵
-            </kbd>
-            <Button type="submit" size="sm" loading={busy} disabled={!query.trim()} icon={<Search />}>
-              {t.retrieval.run}
-            </Button>
+            <Button
+              type="submit"
+              size="icon-sm"
+              loading={busy}
+              disabled={!query.trim()}
+              icon={<Search />}
+              aria-label={t.retrieval.run}
+              title={t.retrieval.run}
+              className="ms-auto"
+            />
           </div>
         </div>
       </form>

@@ -46,7 +46,7 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle: str
 
       <main className="flex flex-1 items-start justify-center px-5 pt-[8vh] pb-16 sm:pt-[12vh]">
         <div className="w-full max-w-[360px] animate-slide-up">
-          <Logo className="h-7" />
+          <Logo size="lg" />
           <h1 className="mt-8 text-[20px] leading-7 font-semibold text-fg">{title}</h1>
           <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{subtitle}</p>
           <div className="mt-6">{children}</div>
