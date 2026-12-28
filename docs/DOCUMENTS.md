@@ -9,8 +9,10 @@ file ─► read the page (OCR model) ─► classify ─┬─ expected type   
                                                └─ uncertain / unknown  ─► waits for a person (Review tab)
 ```
 
-**No OCR model ships with Workbook.** Projects, files, types, fields and labels can be prepared without one.
-Training and testing answer `409 no_reading_model` until one is linked; no result is ever simulated.
+**Local OCR** ships with Workbook as the `ocr` service (profile `ocr`, see below). On its first start it is
+registered as the provider *Local OCR*, and new projects use it as their reading model. Without any reading model,
+projects, files, types, fields and labels can still be prepared; training and testing answer `409 no_reading_model`
+until one is linked, and no result is ever simulated.
 
 ## Using it
 
@@ -24,7 +26,24 @@ Training and testing answer `409 no_reading_model` until one is linked; no resul
 
 Files marked *Test only* are never trained on; the Models tab reports them separately.
 
-## Linking a reading model
+## Local OCR (bundled)
+
+- Turn it on with `COMPOSE_PROFILES=local-models,ocr` in `.env` (or `docker compose --profile ocr up -d`).
+- Engine: [RapidOCR](https://github.com/RapidAI/RapidOCR) 3.10 on ONNX Runtime, CPU only, with PaddleOCR models:
+  the multilingual PP-OCRv6 small detector (inside the rapidocr package) and the PP-OCRv5 Arabic recogniser (also reads
+  digits and Latin letters; downloaded and checked when the image is built). The container never downloads anything
+  and has no published port. Source: `ocr/`.
+- Model name `rapidocr-ppocrv5-arabic`. A different engine or model is a new reading model: train again after switching.
+- It is registered once. An admin who deletes *Local OCR* from Models does not get it back on restart.
+  `LOCAL_OCR_URL=` (blank) turns registration off.
+- Arabic is returned in typed order: the recogniser reads lines left to right, so `ocr/engine.py` reorders each word's
+  characters and the words of each line (bidi). Persian forms of kaf and yeh, which the shared alphabet produces, are
+  written as the Arabic letters.
+- The line-orientation classifier is off: trained on Chinese, it turned many Arabic lines upside down. Whole pages
+  turned 90° or 180° (beyond EXIF) are not straightened.
+- Speed on a 2-core laptop CPU: about 3–6 s per page. RAM: about 150 MB while reading.
+
+## Linking another reading model
 
 **Models → Add provider → OCR server**, enter its address, add its model, then choose it in the project's Settings.
 Any server with these two endpoints works; an API key, if set, is sent as `Authorization: Bearer …`.

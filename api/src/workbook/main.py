@@ -49,6 +49,7 @@ ROUTERS = (
 async def lifespan(_: FastAPI):
     async with session_factory()() as session:
         await ProviderService(session).bootstrap_local()
+        await ProviderService(session).bootstrap_local_ocr()
     log.info("Workbook API started", extra={"version": get_settings().version})
     yield
     await close_http_client()

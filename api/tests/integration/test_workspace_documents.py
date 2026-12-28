@@ -166,8 +166,9 @@ async def test_train_the_classifier(client: httpx.AsyncClient) -> None:
 
 async def test_label_and_train_extraction(client: httpx.AsyncClient) -> None:
     h = state["editor"]
-    body = {"kind": "extraction", "name": "Birth", "slug": "birth", "reading_model_id": state["reader"]}
+    body = {"kind": "extraction", "name": "Birth", "slug": "birth"}
     project = await ok(client.post(f"{API}/projects", json=body, headers=h), 201)
+    assert project["reading_model_id"] == state["reader"]  # the workspace's only reading model, by default
     base = state["extraction"] = f"{API}/projects/{project['id']}"
     assert (await ok(client.get(f"{base}/readiness", headers=h)))["problems"] == ["no_fields", "too_few_samples"]
     name = await ok(client.post(f"{base}/fields", json={"name": "name"}, headers=h), 201)
@@ -417,3 +418,47 @@ async def test_deleting_projects_removes_everything(client: httpx.AsyncClient) -
         "documents.result_reviewed",
         "documents.project_deleted",
     } <= actions
+
+
+async def test_bundled_reader_is_registered_once(client: httpx.AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    import workbook.modules.providers.service as provider_service
+    from workbook.infrastructure.llm.base import ProviderError
+
+    settings = get_settings()
+    monkeypatch.setattr(settings, "local_ocr_url", "http://ocr:8000")
+    served: dict = {"models": None}
+
+    class Server:
+        def __init__(self, *_: object) -> None:
+            pass
+
+        async def list_models(self) -> list[str]:
+            if served["models"] is None:
+                raise ProviderError("not reachable")
+            return served["models"]
+
+    monkeypatch.setattr(provider_service, "make_client", Server)
+
+    async def start() -> list[dict]:
+        async with session_factory()() as session:
+            await provider_service.ProviderService(session).bootstrap_local_ocr()
+        providers = await ok(client.get("/api/providers", headers=state["admin"]))
+        return [p for p in providers if p["base_url"] == "http://ocr:8000"]
+
+    assert await start() == []  # not running yet: try again next time
+    served["models"] = ["something-else"]
+    assert await start() == []  # running, but not the expected model
+    served["models"] = [settings.local_ocr_model]
+    [local] = await start()
+    assert local["name"] == "Local OCR" and local["kind"] == "ocr_server" and local["model_count"] == 1
+    assert [p["id"] for p in await start()] == [local["id"]]  # never twice
+
+    body = {"kind": "classification", "name": "Bundled", "slug": "bundled"}
+    project = await ok(client.post(f"{API}/projects", json=body, headers=state["editor"]), 201)
+    readers = await ok(client.get("/api/models?type=ocr", headers=state["admin"]))
+    bundled = next(m for m in readers if m["provider_id"] == local["id"])
+    assert project["reading_model_id"] == bundled["id"]  # preferred over the other reading model
+    await ok(client.delete(f"{API}/projects/{project['id']}", headers=state["editor"]), 204)
+
+    await ok(client.delete(f"/api/providers/{local['id']}", headers=state["admin"]), 204)
+    assert await start() == []  # deleted by an admin: stays deleted

@@ -14,9 +14,12 @@ from workbook.core.security import decrypt_secret, encrypt_secret
 from workbook.infrastructure.llm.base import LLMClient, ProviderError, PullProgress
 from workbook.infrastructure.llm.catalog import KINDS, make_client, make_model_manager
 from workbook.infrastructure.ocr import OcrEngine, make_ocr_engine
+from workbook.modules.audit.models import AuditEvent
 from workbook.modules.audit.service import SYSTEM, Actor, AuditService
 from workbook.modules.providers.models import AIModel, Provider
 from workbook.modules.providers.schemas import ModelOut, ProviderOut
+
+OCR_BOOTSTRAPPED = "provider.ocr_bootstrapped"
 
 
 def model_out(model: AIModel) -> ModelOut:
@@ -269,6 +272,39 @@ class ProviderService:
                 self.session.add(AIModel(provider_id=provider.id, name=name, label=pretty_label(name), type=model_type))
         self.audit.record(SYSTEM, "provider.bootstrapped", target_type="provider", target_id=provider.id)
         await self.session.commit()
+
+    async def bootstrap_local_ocr(self) -> None:
+        """Register the bundled OCR server once, when it answers. If an admin deletes it, it stays deleted."""
+        settings = get_settings()
+        if not settings.local_ocr_url:
+            return
+        done = select(AuditEvent.id).where(AuditEvent.action == OCR_BOOTSTRAPPED).limit(1)
+        if await self.session.scalar(done):
+            return
+        try:  # not running yet (or its profile is off): try again on the next start
+            served = await client_for(Provider(kind="ocr_server", base_url=settings.local_ocr_url)).list_models()
+        except ProviderError:
+            return
+        if settings.local_ocr_model not in served:
+            return
+        provider = Provider(name="Local OCR", kind="ocr_server", base_url=settings.local_ocr_url)
+        self.session.add(provider)
+        await self.session.flush()
+        self.session.add(
+            AIModel(provider_id=provider.id, name=settings.local_ocr_model, label="Arabic + English", type="ocr")
+        )
+        self.audit.record(SYSTEM, OCR_BOOTSTRAPPED, target_type="provider", target_id=provider.id)
+        await self.session.commit()
+
+    async def default_ocr_model(self) -> AIModel | None:
+        """The reading model a new document project starts with: the bundled one, else the only one."""
+        query = select(AIModel).where(AIModel.type == "ocr").order_by(AIModel.created_at)
+        models = list(await self.session.scalars(query))
+        local = get_settings().local_ocr_url
+        for model in models:
+            if local and model.provider.base_url == local and model.name == get_settings().local_ocr_model:
+                return model
+        return models[0] if len(models) == 1 else None
 
     # ---------- helpers ----------
 

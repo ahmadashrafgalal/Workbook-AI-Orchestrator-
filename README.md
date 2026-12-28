@@ -148,7 +148,7 @@ Everything is configured in `.env` (created by `scripts/setup.sh`, template in [
 | `POSTGRES_PASSWORD` | — *(required)* | Database password. |
 | `REDIS_PASSWORD` | — *(required)* | Redis password. |
 | `WEB_PORT` | `8080` | Port the UI and API are published on. |
-| `COMPOSE_PROFILES` | `local-models` | Remove to skip the bundled Ollama server. |
+| `COMPOSE_PROFILES` | `local-models,ocr` | `local-models` runs the bundled Ollama server, `ocr` the bundled reading model for document projects (about 150 MB of RAM). Remove a name to skip it. |
 | `OLLAMA_BASE_URL` | `http://ollama:11434/v1` | Set empty (`OLLAMA_BASE_URL=`) when running without Ollama. |
 | `LOCAL_CHAT_MODEL` | `qwen2.5:1.5b` | Chat model pulled and registered on first start. |
 | `LOCAL_EMBEDDING_MODEL` | `qwen3-embedding:0.6b` | Embedding model pulled and registered on first start. |

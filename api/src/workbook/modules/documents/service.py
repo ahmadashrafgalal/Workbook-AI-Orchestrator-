@@ -104,6 +104,8 @@ class DocumentService:
     async def create(self, data: ProjectIn, actor: Actor) -> ProjectOut:
         if data.reading_model_id:
             await ProviderService(self.session).get_model(data.reading_model_id, expected_type="ocr")
+        elif default := await ProviderService(self.session).default_ocr_model():
+            data = data.model_copy(update={"reading_model_id": default.id})
         project = DocProject(**data.model_dump())
         self.session.add(project)
         await self._flush("This API name is already used by another document project")

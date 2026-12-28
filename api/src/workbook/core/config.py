@@ -59,6 +59,9 @@ class Settings(BaseSettings):
     ollama_base_url: str | None = "http://ollama:11434/v1"
     local_chat_model: str | None = "qwen2.5:1.5b"
     local_embedding_model: str | None = "qwen3-embedding:0.6b"
+    # Bundled reading model for document projects (the `ocr` service). Blank = not used.
+    local_ocr_url: str | None = None
+    local_ocr_model: str = "rapidocr-ppocrv5-arabic"
 
     # --- worker ---
     worker_concurrency: int = 2
@@ -66,7 +69,7 @@ class Settings(BaseSettings):
     job_max_attempts: int = 3
     embed_batch_size: int = 16
 
-    @field_validator("redis_url", "ollama_base_url")
+    @field_validator("redis_url", "ollama_base_url", "local_ocr_url")
     @classmethod
     def _blank_is_off(cls, value: str | None) -> str | None:
         """Blank switches the service off. Windows cannot hold an empty variable, so a space counts too."""

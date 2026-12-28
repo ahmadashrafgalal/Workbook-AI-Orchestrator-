@@ -20,6 +20,8 @@ x-api-env: &api-env
   DOCUMENT_RESULT_TTL_HOURS: ${DOCUMENT_RESULT_TTL_HOURS:-24}
   DOCUMENT_REVIEW_TTL_DAYS: ${DOCUMENT_REVIEW_TTL_DAYS:-30}
   OCR_TIMEOUT_SECONDS: ${OCR_TIMEOUT_SECONDS:-300}
+  # Registered once as "Local OCR" when the ocr service (profile "ocr") answers. Blank = never.
+  LOCAL_OCR_URL: ${LOCAL_OCR_URL-http://ocr:8000}
   PUBLIC_API_CORS_ORIGINS: ${PUBLIC_API_CORS_ORIGINS:-}
 
 x-hardening: &hardening
@@ -82,6 +84,9 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
+      ocr:
+        condition: service_healthy
+        required: false  # only when the "ocr" profile is on
 
   worker:
     image: workbook-orchestrator-api:${WORKBOOK_VERSION:-latest}
@@ -165,6 +170,17 @@ services:
     depends_on:
       ollama:
         condition: service_healthy
+
+  # Bundled reading model for document projects (Arabic + English, CPU). Enabled by adding "ocr" to
+  # COMPOSE_PROFILES in .env, e.g. COMPOSE_PROFILES=local-models,ocr. Models are inside the image.
+  ocr:
+    build: ./ocr
+    image: workbook-orchestrator-ocr:${WORKBOOK_VERSION:-latest}
+    profiles: ["ocr"]
+    restart: unless-stopped
+    environment:
+      OCR_THREADS: ${OCR_THREADS:--1}   # -1 = every core
+    <<: *hardening
 
 volumes:
   db_data:
